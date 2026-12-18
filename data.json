@@ -41,8 +41,36 @@
         },
         {
           "kind": "leave",
-          "date": "2026-12-21~24, 12-28",
-          "days": 5,
+          "date": "2026-12-21",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 사용 계획"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-22",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 사용 계획"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-23",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 사용 계획"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-24",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 사용 계획"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-28",
+          "days": 1.0,
           "planned": true,
           "memo": "연말 사용 계획"
         }
@@ -271,14 +299,14 @@
           "kind": "comp_use",
           "date": "2026-08-31",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         },
         {
           "kind": "comp_use",
           "date": "2026-09-01",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         }
       ],
@@ -315,15 +343,71 @@
         },
         {
           "kind": "comp_use",
-          "date": "2026-11-30, 12-07~10",
-          "days": 5,
-          "planned": true,
+          "date": "2026-11-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-12-07",
+          "days": 1.0,
+          "planned": false,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-12-08",
+          "days": 1.0,
+          "planned": false,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-12-09",
+          "days": 1.0,
+          "planned": false,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-12-10",
+          "days": 1.0,
+          "planned": false,
           "memo": "연말 계획(대체)"
         },
         {
           "kind": "leave",
-          "date": "2026-12-11, 12-21~24",
-          "days": 5,
+          "date": "2026-12-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": "연말 계획(연차)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-21",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 계획(연차)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-22",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 계획(연차)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-23",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 계획(연차)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-24",
+          "days": 1.0,
           "planned": true,
           "memo": "연말 계획(연차)"
         }
@@ -362,14 +446,28 @@
         {
           "kind": "comp_use",
           "date": "2026-12-28",
-          "days": 1,
+          "days": 1.0,
           "planned": true,
           "memo": "연말 계획(대체)"
         },
         {
           "kind": "leave",
-          "date": "2026-12-29~31",
-          "days": 3,
+          "date": "2026-12-29",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 계획(월차)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-30",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 계획(월차)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-31",
+          "days": 1.0,
           "planned": true,
           "memo": "연말 계획(월차)"
         }
@@ -586,8 +684,22 @@
         },
         {
           "kind": "comp_use",
-          "date": "2026-11-16, 12-30~31",
-          "days": 3,
+          "date": "2026-11-16",
+          "days": 1.0,
+          "planned": false,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-12-30",
+          "days": 1.0,
+          "planned": true,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-12-31",
+          "days": 1.0,
           "planned": true,
           "memo": "연말 계획(대체)"
         },
@@ -939,21 +1051,21 @@
           "kind": "leave",
           "date": "2026-08-25",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         },
         {
           "kind": "leave",
           "date": "2026-08-26",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         },
         {
           "kind": "leave",
           "date": "2026-08-28",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         }
       ],
@@ -1020,7 +1132,7 @@
           "kind": "leave",
           "date": "2026-08-27",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         }
       ],
@@ -1066,7 +1178,7 @@
           "kind": "leave",
           "date": "2026-08-27",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         }
       ],
@@ -1624,35 +1736,35 @@
           "kind": "leave",
           "date": "2026-08-27",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         },
         {
           "kind": "leave",
           "date": "2026-09-01",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         },
         {
           "kind": "leave",
           "date": "2026-09-02",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         },
         {
           "kind": "leave",
           "date": "2026-09-03",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         },
         {
           "kind": "leave",
           "date": "2026-09-04",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         }
       ],
@@ -1794,7 +1906,7 @@
           "kind": "leave",
           "date": "2026-08-30",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": "3월 월차 사용"
         },
         {
@@ -1963,14 +2075,14 @@
           "kind": "comp_use",
           "date": "2026-08-27",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         },
         {
           "kind": "comp_use",
           "date": "2026-08-28",
           "days": 1.0,
-          "planned": true,
+          "planned": false,
           "memo": ""
         }
       ]
