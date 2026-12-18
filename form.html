@@ -94,7 +94,10 @@ pre{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:1
  </div>
 
  <div id="done" hidden>
-  <div class="card"><div class="ok">✅</div><h2 style="justify-content:center">메시지가 만들어졌어요</h2>
+  <div class="card" id="sentok" hidden><div class="ok">✅</div><h2 style="justify-content:center">제출 완료!</h2>
+   <p class="sub" style="text-align:center">바로 반영됐어요. <b>전체 현황 보기</b>에서 확인할 수 있어요.<br>다시 이름을 선택하면 방금 낸 내용이 그대로 채워져 있어요.</p>
+   <button class="go" id="seeAll">👥 전체 현황 보기</button><button class="ghost" id="back2">← 수정하러 돌아가기</button></div>
+  <div class="card" id="fallback"><div class="ok">✅</div><h2 style="justify-content:center" id="fbh">메시지가 만들어졌어요</h2>
    <p class="sub" style="text-align:center">아래 <b>복사하기</b>를 누른 뒤 담당자에게 카톡·메일로 <b>그대로 붙여넣어 보내주세요.</b><br>(맨 아래 #HR1: 코드까지 함께 보내야 자동 반영돼요)</p>
    <pre id="msg"></pre>
    <button class="go" id="copy">📋 복사하기</button><button class="ghost" id="back">← 수정하러 돌아가기</button></div>
@@ -218,9 +221,51 @@ $("#go").onclick=async()=>{
   last=`[휴가 현황] ${name}\n입사일 ${hire}\n쓴 휴가 ${fmt(tot(useRows))}일${useRows.length?` : ${L(useRows)}`:""}\n대휴 발생 ${fmt(tot(earnRows))}일${earnRows.length?` : ${L(earnRows)}`:""}\n`+
     (plan.length?`쓸 계획 ${fmt(tot(plan))}일 : ${L(plan)}\n`:"")+`#HR1:${code}`;
   try{localStorage.setItem("hr_name",name);localStorage.setItem("hr_hire",hire);localStorage.setItem("hr_last",JSON.stringify({name,at:asOf,msg:last.replace(/\n?#HR1:.*$/,"")}))}catch(e){}
-  $("#msg").textContent=last;$("#formv").hidden=true;$("#done").hidden=false;window.scrollTo(0,0);
+  const showFb=(why)=>{$("#msg").textContent=last;$("#sentok").hidden=true;$("#fallback").hidden=false;$("#fbh").textContent=why||"메시지가 만들어졌어요";$("#formv").hidden=true;$("#done").hidden=false;window.scrollTo(0,0)};
+  if(!SUBS_URL){showFb();return}
+  const btn=$("#go");btn.disabled=true;btn.textContent="제출 중…";
+  try{
+    const r=await fetch(SUBS_URL,{method:"POST",body:JSON.stringify(payload)});const j=await r.json();
+    if(!j.ok)throw new Error(j.error||"fail");
+    const T=await getTD();if(T){const emp=T.employees.find(x=>x.name===name);if(emp)applySub({...payload,ts:j.ts},emp)}
+    $("#fallback").hidden=true;$("#sentok").hidden=false;$("#formv").hidden=true;$("#done").hidden=false;window.scrollTo(0,0);
+  }catch(e){showFb("제출이 안 됐어요 — 아래 메시지를 담당자에게 보내주세요")}
+  finally{btn.disabled=false;btn.textContent=SUBS_URL?"제출하기":"입력 완료 → 보낼 메시지 만들기"}
 };
-$("#back").onclick=()=>{$("#done").hidden=true;$("#formv").hidden=false};
+$("#copy").onclick=async()=>{const t=$("#msg").textContent;try{await navigator.clipboard.writeText(t);$("#copy").textContent="✅ 복사됐어요"}catch(e){const r=document.createRange();r.selectNodeContents($("#msg"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("#copy").textContent="글을 길게 눌러 복사해주세요"}setTimeout(()=>$("#copy").textContent="📋 복사하기",2500)};
+const backToForm=()=>{$("#done").hidden=true;$("#formv").hidden=false;fillMine()};
+$("#back").onclick=backToForm;$("#back2").onclick=backToForm;$("#seeAll").onclick=()=>{doneShown=false;$("#done").hidden=true;show(true)};
+/* ---- 직원 제출 서버 (Google Apps Script) ---- */
+const SUBS_URL="";   // 배포 후 웹 앱 URL 을 여기에 넣습니다
+if(SUBS_URL)document.getElementById("go").textContent="제출하기";
+async function fetchSubs(){if(!SUBS_URL)return {};
+  try{const r=await fetch(SUBS_URL+(SUBS_URL.includes("?")?"&":"?")+"t="+Date.now());const j=await r.json();return j&&j.ok?j.subs||{}:{}}catch(e){return {}}}
+function overlaySubs(T,subs){let n=0;Object.keys(subs||{}).forEach(nm=>{const s=subs[nm],e=T.employees.find(x=>x.name===nm);
+  if(e&&s&&(+s.ts||0)>(+e.subTs||0)){applySub(s,e);n++}});return n}
+function alloc(s,e){ // v2: 쓴 휴가를 대휴(발생분 한도 내) 먼저, 나머지는 월차·연차로 배분
+  const earnT=(s.earn?s.earn:(e?(e.entries||[]).filter(x=>x.kind==="comp_earn"&&!x.planned):[])).reduce((t,r)=>t+(+r.days||0),0);
+  let pool=earnT;const L=[],C=[];
+  s.used.filter(r=>r.k==="c").forEach(r=>{pool-=+r.days||0;C.push({date:r.date,days:+r.days||0,memo:"직원 입력"})});pool=Math.max(0,pool);
+  s.used.filter(r=>r.k!=="c").sort((a,b)=>String(a.date)<String(b.date)?-1:1).forEach(r=>{let d=+r.days||0;const c=Math.min(pool,d);pool-=c;
+    if(c>0)C.push({date:r.date,days:c,memo:"직원 입력(자동 배분: 대휴)"});if(d-c>0)L.push({date:r.date,days:d-c,memo:"직원 입력"})});
+  return{L,C}}
+function applySub(s,e){
+  e.entries=e.entries||[];const del=(k,pl)=>{e.entries=e.entries.filter(x=>!(x.kind===k&&!!x.planned===pl))};const add=(k,r,pl)=>e.entries.push({kind:k,date:r.date,days:r.days,planned:pl,memo:r.memo||"직원 입력"});
+  if(s.hire)e.hire=s.hire;
+  if(s.used){if(s.earn){del("comp_earn",false);s.earn.forEach(r=>add("comp_earn",r,false))}
+    const {L,C}=alloc(s,e);del("leave",false);del("comp_use",false);L.forEach(r=>add("leave",r,false));C.forEach(r=>add("comp_use",r,false))}
+  else{
+  if(s.leaveUsed!=null){del("leave",false);if(s.leaveUsed>0)add("leave",{date:`누적 (${s.asOf||""} 기준)`,days:s.leaveUsed},false)}
+  if(s.earn){del("comp_earn",false);s.earn.forEach(r=>add("comp_earn",r,false))}
+  if(s.use){del("comp_use",false);s.use.forEach(r=>add("comp_use",r,false))}}
+  if(s.plan&&s.plan.length){del("leave",true);del("comp_use",true);
+    if(s.plan.every(r=>r.kind)){s.plan.forEach(r=>add(r.kind==="comp_use"?"comp_use":"leave",r,true))}
+    else{ // v2: 대휴 남은 분 먼저, 나머지는 월차·연차
+      const ent=e.entries.filter(x=>!x.planned),earnT=ent.filter(x=>x.kind==="comp_earn").reduce((t,x)=>t+(+x.days||0),0),usedC=ent.filter(x=>x.kind==="comp_use").reduce((t,x)=>t+(+x.days||0),0);
+      let pool=Math.max(0,earnT-usedC);s.plan.filter(r=>r.k==="c").forEach(r=>{pool-=+r.days||0;add("comp_use",r,true)});pool=Math.max(0,pool);
+      s.plan.filter(r=>r.k!=="c").sort((a,b)=>String(a.date)<String(b.date)?-1:1).forEach(r=>{const d=+r.days||0,c=Math.min(pool,d);pool-=c;if(c>0)add("comp_use",{date:r.date,days:c},true);if(d-c>0)add("leave",{date:r.date,days:d-c},true)})}}
+  if(s.ts)e.subTs=s.ts;
+}
 /* ---- 전체 현황 보기 ---- */
 let doneShown=false;
 function show(my){
@@ -266,13 +311,8 @@ function renderTeam(){
 }
 const addD=(d,n)=>{const t=new Date(d);t.setDate(t.getDate()+n);return t};
 function rw(l,color,T,U,P){const w=v=>Math.min(100,Math.max(0,v)/(T||1)*100);return T||U?`<div class="rw"><div class="rl"><span>${l}</span><span>남음 <b>${fxx(T-U)}</b> / 발생 ${fxx(T)}일</span></div><div class="trk"><i style="width:${w(U)}%;background:${color}"></i><i style="width:${Math.min(w(P),100-w(U))}%;background:repeating-linear-gradient(45deg,#f2b8b0,#f2b8b0 3px,#fff 3px,#fff 6px)"></i></div></div>`:""}
-async function loadTeam(){
-  if(TD){renderTeam();return}
-  try{const r=await fetch(`https://api.github.com/repos/kshrdDEVELOP/hr-leave/contents/data.json?ref=main&t=${Date.now()}`,{headers:{Accept:"application/vnd.github.raw+json"}});
-    if(!r.ok)throw 0;TD=await r.json()}
-  catch(e){try{TD=await (await fetch("data.json?t="+Date.now())).json()}catch(e2){$("#tview").innerHTML='<div class="err">현황을 불러오지 못했어요.</div>';return}}
-  renderTeam();
-}
+async function loadTeam(){TD=null;const T=await getTD();
+  if(!T){$("#tview").innerHTML='<div class="err">현황을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>';return}renderTeam()}
 
 /* ---- 이름 선택 시 내 기록 불러와 채우기 ---- */
 async function getTD(){
@@ -280,6 +320,7 @@ async function getTD(){
   try{const r=await fetch(`https://api.github.com/repos/kshrdDEVELOP/hr-leave/contents/data.json?ref=main&t=${Date.now()}`,{headers:{Accept:"application/vnd.github.raw+json"}});
     if(!r.ok)throw 0;TD=await r.json()}
   catch(e){try{TD=await (await fetch("data.json?t="+Date.now())).json()}catch(e2){TD=null}}
+  if(TD)overlaySubs(TD,await fetchSubs());
   return TD}
 const md=s=>{const m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||"");return m?`${+m[1]}/${+m[2]}`:s};
 async function fillMine(){

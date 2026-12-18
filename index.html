@@ -157,9 +157,13 @@ async function fetchData(){
   sha=null;return (await fetch(`${FILE}?t=${Date.now()}`)).json();
 }
 async function load(){
-  try{D=await fetchData();snap=JSON.stringify(D);dirty=false;if(!cur)cur=D.employees[0]?.id;renderAll();updBar()}
+  try{D=await fetchData();snap=JSON.stringify(D);dirty=false;if(!cur)cur=D.employees[0]?.id;await liveSubs(true);renderAll();updBar()}
   catch(e){toast("데이터를 불러오지 못했습니다.")}
 }
+/* 직원 제출을 불러와 바로 반영 (토큰이 연결돼 있으면 data.json 에도 자동으로 확정 저장) */
+async function liveSubs(first){const subs=await fetchSubs();if(!D)return 0;const n=overlaySubs(D,subs);
+  if(n){if(getTk()){touch()}else{snap=JSON.stringify(D)}if(!first){renderAll();toast(`직원 제출 ${n}건이 반영됐어요`,3000)}}return n}
+setInterval(()=>{if(SUBS_URL&&D&&!dirty&&!saving&&$("#modal").hidden&&$("#drawer").hidden)liveSubs(false)},20000);
 $("#rf").onclick=()=>{if(dirty&&!confirm("저장하지 않은 변경이 사라집니다. 새로고침할까요?"))return;load()};
 $("#formlink").onclick=()=>{const ok=()=>toast("직원용 입력 링크를 복사했습니다 ✔",3000),no=()=>modal(`<h3>📤 직원용 입력 링크</h3><p class="hint">아래 주소를 길게 눌러 복사해 직원들에게 보내주세요.</p><input id="fl" value="${FORM_URL}" readonly onfocus="this.select()"><div style="margin-top:14px;text-align:right"><button class="btn" onclick="closeModal()">닫기</button></div>`);
   try{navigator.clipboard.writeText(FORM_URL).then(ok,no)}catch(e){no()}};
@@ -251,6 +255,12 @@ function go(t){tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.clas
 function renderAll(){build();$("#asof").textContent=`· 기준일 ${iso(rows[0]?.c.asOf||new Date())} · ${D.settings.year}년`;
   if(tab==="board")renderBoard();else renderInput()}
 
+/* ---- 직원 제출 서버 (Google Apps Script) ---- */
+const SUBS_URL="";   // 배포 후 웹 앱 URL 을 여기에 넣습니다
+async function fetchSubs(){if(!SUBS_URL)return {};
+  try{const r=await fetch(SUBS_URL+(SUBS_URL.includes("?")?"&":"?")+"t="+Date.now());const j=await r.json();return j&&j.ok?j.subs||{}:{}}catch(e){return {}}}
+function overlaySubs(T,subs){let n=0;Object.keys(subs||{}).forEach(nm=>{const s=subs[nm],e=T.employees.find(x=>x.name===nm);
+  if(e&&s&&(+s.ts||0)>(+e.subTs||0)){applySub(s,e);n++}});return n}
 /* ---------- 직원 응답 가져오기 ---------- */
 function parseSubs(text){
   const out=[],re=/#HR1:([A-Za-z0-9_-]+)/g;let m;
@@ -293,6 +303,7 @@ function applySub(s,e){
       const ent=e.entries.filter(x=>!x.planned),earnT=ent.filter(x=>x.kind==="comp_earn").reduce((t,x)=>t+(+x.days||0),0),usedC=ent.filter(x=>x.kind==="comp_use").reduce((t,x)=>t+(+x.days||0),0);
       let pool=Math.max(0,earnT-usedC);s.plan.filter(r=>r.k==="c").forEach(r=>{pool-=+r.days||0;add("comp_use",r,true)});pool=Math.max(0,pool);
       s.plan.filter(r=>r.k!=="c").sort((a,b)=>String(a.date)<String(b.date)?-1:1).forEach(r=>{const d=+r.days||0,c=Math.min(pool,d);pool-=c;if(c>0)add("comp_use",{date:r.date,days:c},true);if(d-c>0)add("leave",{date:r.date,days:d-c},true)})}}
+  if(s.ts)e.subTs=s.ts;
 }
 $("#imp").onclick=()=>{
   modal(`<h3>📥 직원 응답 가져오기</h3><p class="hint" style="line-height:1.7">직원들이 보낸 메시지(카톡·메일 등)를 <b>통째로 붙여넣으세요.</b> 메시지 안의 <code>#HR1:…</code> 코드를 자동으로 찾아 읽습니다. 여러 명을 한꺼번에 붙여넣어도 됩니다.</p>
