@@ -330,6 +330,10 @@ async function getTD(){
   if(TD)overlayAll(TD,await fetchSubs());
   return TD}
 const md=s=>{const m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||"");return m?`${+m[1]}/${+m[2]}`:s};
+/* 같은 날짜의 월차·대휴로 쪼개 저장된 항목을 하루로 합쳐서 보여줌 */
+function mergeSame(list){const m=new Map(),out=[];list.forEach(x=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date)){out.push({...x});return}
+  const k=x.date,p=m.get(k);if(p){p.days=(+p.days||0)+(+x.days||0);p.n++;p.cs+=(x.c||x.k==="c")?1:0}else{const o={...x,days:+x.days||0,n:1,cs:(x.c||x.k==="c")?1:0};m.set(k,o);out.push(o)}});
+  out.forEach(o=>{if(o.n){o.c=o.cs===o.n?1:0;o.k=o.c?"c":""}});return out}
 async function fillMine(){
   const nm=$("#name").value,box=$("#mine");box.innerHTML="";if(!nm)return;
   const T=await getTD();const e=T&&T.employees.find(x=>x.name===nm);
@@ -340,14 +344,14 @@ async function fillMine(){
   if(e.hire)$("#hire").value=e.hire;
   $("#useL").innerHTML="";let ux=0;
   let uc=0;
-  [...S("leave",false).map(x=>({...x,c:0})),...S("comp_use",false).map(x=>({...x,c:1}))].sort((a,b)=>String(a.date)<String(b.date)?-1:1).forEach(x=>{if(validDate(x))addRow(x.date,+x.days,"#useL",x.c?"c":"");else{ux+=+x.days||0;if(x.c)uc+=+x.days||0}});
+  mergeSame([...S("leave",false).map(x=>({...x,c:0})),...S("comp_use",false).map(x=>({...x,c:1}))]).sort((a,b)=>String(a.date)<String(b.date)?-1:1).forEach(x=>{if(validDate(x))addRow(x.date,+x.days,"#useL",x.c?"c":"");else{ux+=+x.days||0;if(x.c)uc+=+x.days||0}});
   ux=Math.round(ux*100)/100;$("#uextra").value=ux||"";$("#uextra").dataset.o=ux;$("#uextra").dataset.c=uc;
   $("#earnL").innerHTML="";const earn=S("comp_earn",false);let extra=0;
   earn.forEach(x=>{if(validDate(x))addRow(x.date,+x.days);else extra+=+x.days||0});
   $("#extra").value=extra?Math.round(extra*100)/100:"";
   const pl=S("leave",true),pc=S("comp_use",true);
   $("#planL").innerHTML="";let pe=0;
-  [...pl.map(x=>({...x,k:""})),...pc.map(x=>({...x,k:"c"}))].forEach(x=>{const ds=planDates(x.date),n=+x.days||0;
+  mergeSame([...pl.map(x=>({...x,k:""})),...pc.map(x=>({...x,k:"c"}))]).forEach(x=>{const ds=planDates(x.date),n=+x.days||0;
     if(/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&(n===1||n===0.5))addRow(x.date,n,"#planL",x.k);
     else if(ds.length&&Math.abs(ds.length-n)<0.01)ds.forEach(d=>addRow(d,1,"#planL",x.k));
     else pe+=n});

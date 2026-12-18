@@ -69,6 +69,10 @@ function admin_(p) {
       props.setProperty('e:' + op.put.id, v); saved.push(op.put.id);
     } else if (op && typeof op.del === 'string') {
       props.setProperty('e:' + op.del, JSON.stringify({ deleted: true, ts: ts })); saved.push(op.del);
+    } else if (op && typeof op.delsub === 'string') {      // 직원 제출 기록 삭제(정리용)
+      props.deleteProperty('s:' + op.delsub); props.deleteProperty('p:' + op.delsub); saved.push('sub:' + op.delsub);
+    } else if (op && typeof op.deledit === 'string') {     // 수정/삭제 표시 완전 제거(정리용)
+      props.deleteProperty('e:' + op.deledit); saved.push('edit:' + op.deledit);
     }
   }
   return out_({ ok: true, ts: ts, saved: saved });
