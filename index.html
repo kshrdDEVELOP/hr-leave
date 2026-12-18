@@ -195,8 +195,8 @@ function calc(e){
   const S=D.settings,t=new Date(),asOf=S.asOf?pd(S.asOf):new Date(t.getFullYear(),t.getMonth(),t.getDate());
   const ys=new Date(S.year,0,1),ye=new Date(S.year,11,31),off=+S.offset||0,hire=pd(e.hire);
   let mc=0,ac=0,next=null;
-  if(hire){const incl=addD(addM(hire,12),off)>=ys;
-    for(let k=1;k<=S.monthlyMax;k++){const d=addD(addM(hire,k),off);if(incl&&d<=asOf)mc++;else if(d>asOf&&(!next||d<next))next=d}
+  if(hire){/* 월차(1년 미만)는 집계연도 안에 발생한 달만 1일씩, 연차(1년 이상)는 1.25일씩 — 같은 달에 둘이 동시에 생기지 않음 */
+    for(let k=1;k<=S.monthlyMax;k++){const d=addD(addM(hire,k),off);if(d>=ys&&d<=ye&&d<=asOf)mc++;else if(d>asOf&&(!next||d<next))next=d}
     for(let j=0;j<240;j++){const d=addD(addM(hire,12+j),off);if(d>asOf){if(!next||d<next)next=d;break}if(d<=ye&&d>=ys)ac++}}
   const adj=+e.monthlyAdj||0;let M=mc*S.monthlyRate+adj,A=ac*S.annualRate;const mTot=M,aTot=A;
   const sum=(k,pl)=>(e.entries||[]).filter(x=>x.kind===k&&!!x.planned===pl).reduce((s,x)=>s+(+x.days||0),0);
@@ -225,7 +225,18 @@ function parseSubs(text){
   const by={};out.forEach(s=>{if(!by[s.name]||(s.ts||0)>=(by[s.name].ts||0))by[s.name]=s});return Object.values(by);
 }
 const sumK=(e,k,pl)=>(e.entries||[]).filter(x=>x.kind===k&&!!x.planned===pl).reduce((s,x)=>s+(+x.days||0),0);
+function alloc(s,e){ // v2: 쓴 휴가를 대휴(발생분 한도 내) 먼저, 나머지는 월차·연차로 배분
+  const earnT=(s.earn?s.earn:(e?(e.entries||[]).filter(x=>x.kind==="comp_earn"&&!x.planned):[])).reduce((t,r)=>t+(+r.days||0),0);
+  let pool=earnT;const L=[],C=[];
+  s.used.filter(r=>r.k==="c").forEach(r=>{pool-=+r.days||0;C.push({date:r.date,days:+r.days||0,memo:"직원 입력"})});pool=Math.max(0,pool);
+  s.used.filter(r=>r.k!=="c").sort((a,b)=>String(a.date)<String(b.date)?-1:1).forEach(r=>{let d=+r.days||0;const c=Math.min(pool,d);pool-=c;
+    if(c>0)C.push({date:r.date,days:c,memo:"직원 입력(자동 배분: 대휴)"});if(d-c>0)L.push({date:r.date,days:d-c,memo:"직원 입력"})});
+  return{L,C}}
 function diffs(s,e){
+  if(s.used){const d=[];if(s.hire)d.push(`입사일 ${e&&e.hire?e.hire+" → ":""}${s.hire}`);const {L,C}=alloc(s,e),t=a=>fmt(a.reduce((x,r)=>x+r.days,0));
+    d.push(`쓴 휴가 ${s.used.length}건 → 월차·연차 ${t(L)}일 + 대휴 ${t(C)}일 (대휴 발생분 먼저 차감)`);
+    d.push(`대휴 발생 ${e?fmt(sumK(e,"comp_earn",false))+"일 → ":""}${fmt(s.earn.reduce((t,r)=>t+r.days,0))}일 (${s.earn.length}건)`);
+    if(s.plan&&s.plan.length)d.push(`예정 ${s.plan.length}건 (${fmt(s.plan.reduce((t,r)=>t+r.days,0))}일)`);return d}
   const d=[];if(s.hire)d.push(`입사일 ${e&&e.hire?e.hire+" → ":""}${s.hire}`);
   if(s.leaveUsed!=null)d.push(`휴가 사용 ${e?fmt(sumK(e,"leave",false))+"일 → ":""}${fmt(s.leaveUsed)}일`);
   if(s.earn)d.push(`대휴 발생 ${e?fmt(sumK(e,"comp_earn",false))+"일 → ":""}${fmt(s.earn.reduce((t,r)=>t+r.days,0))}일 (${s.earn.length}건)`);
@@ -236,9 +247,12 @@ function diffs(s,e){
 function applySub(s,e){
   e.entries=e.entries||[];const del=(k,pl)=>{e.entries=e.entries.filter(x=>!(x.kind===k&&!!x.planned===pl))};const add=(k,r,pl)=>e.entries.push({kind:k,date:r.date,days:r.days,planned:pl,memo:r.memo||"직원 입력"});
   if(s.hire)e.hire=s.hire;
+  if(s.used){if(s.earn){del("comp_earn",false);s.earn.forEach(r=>add("comp_earn",r,false))}
+    const {L,C}=alloc(s,e);del("leave",false);del("comp_use",false);L.forEach(r=>add("leave",r,false));C.forEach(r=>add("comp_use",r,false))}
+  else{
   if(s.leaveUsed!=null){del("leave",false);if(s.leaveUsed>0)add("leave",{date:`누적 (${s.asOf||""} 기준)`,days:s.leaveUsed},false)}
   if(s.earn){del("comp_earn",false);s.earn.forEach(r=>add("comp_earn",r,false))}
-  if(s.use){del("comp_use",false);s.use.forEach(r=>add("comp_use",r,false))}
+  if(s.use){del("comp_use",false);s.use.forEach(r=>add("comp_use",r,false))}}
   if(s.plan&&s.plan.length){del("leave",true);del("comp_use",true);s.plan.forEach(r=>add(r.kind==="comp_use"?"comp_use":"leave",r,true))}
 }
 $("#imp").onclick=()=>{

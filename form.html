@@ -75,12 +75,10 @@ pre{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:1
    <div><label class="f">입사일</label><input id="hire" type="date"></div></div>
    <div id="mine"></div></div>
 
-  <div class="card"><h2><span class="n">2</span>올해 사용한 휴가</h2>
-   <p class="sub">지금까지 쓴 일수만 적어주세요. 반일은 0.5</p>
-   <div class="two">
-    <div><label class="f">월차·연차 (합계)</label><div class="step"><button type="button" data-t="leave" data-d="-0.5">−</button><input id="leave" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-t="leave" data-d="0.5">+</button></div></div>
-    <div><label class="f">대휴 사용</label><div class="step"><button type="button" data-t="cuse" data-d="-0.5">−</button><input id="cuse" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><button type="button" data-t="cuse" data-d="0.5">+</button></div></div>
-   </div></div>
+  <div class="card"><h2><span class="n">2</span>쓴 휴가 날짜</h2>
+   <p class="sub">월차·연차·대휴 구분 없이, 쉰 날을 모두 추가하세요. 반차는 '반일'.</p>
+   <div id="useL"></div><button type="button" class="add" id="addU">+ 날짜 추가</button>
+   <div style="margin-top:10px"><label class="f">날짜는 모르고 일수만 알아요 (선택)</label><div class="step"><button type="button" data-t="uextra" data-d="-0.5">−</button><input id="uextra" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><span>일</span><button type="button" data-t="uextra" data-d="0.5">+</button></div></div></div>
 
   <div class="card"><h2><span class="n">3</span>대휴가 생긴 날짜</h2>
    <p class="sub">휴일·주말 근무로 대휴를 받은 날을 추가하세요.</p>
@@ -112,9 +110,9 @@ NAMES.forEach(n=>{const o=document.createElement("option");o.textContent=n;o.val
 
 /* ---- 날짜 행 ---- */
 const HALF=`<select class="dy"><option value="1">1일</option><option value="0.5">반일</option></select>`;
-function addRow(date,days){const d=document.createElement("div");d.className="item";d.innerHTML=`<input type="date" class="dt">${HALF}<button type="button" class="x">✕</button>`;
-  if(date)d.querySelector(".dt").value=date;if(days===0.5)d.querySelector(".dy").value="0.5";d.querySelector(".x").onclick=()=>d.remove();$("#earnL").appendChild(d)}
-$("#addE").onclick=()=>addRow();
+function addRow(date,days,list,kind){const d=document.createElement("div");d.className="item";d.innerHTML=`<input type="date" class="dt">${HALF}<button type="button" class="x">✕</button>`;
+  if(kind)d.dataset.k=kind;if(date)d.querySelector(".dt").value=date;if(days===0.5)d.querySelector(".dy").value="0.5";d.querySelector(".x").onclick=()=>d.remove();$(list||"#earnL").appendChild(d)}
+$("#addE").onclick=()=>addRow();$("#addU").onclick=()=>addRow(null,1,"#useL");
 document.querySelectorAll(".step button").forEach(b=>b.onclick=()=>{const i=$("#"+b.dataset.t);i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
 try{$("#name").value=localStorage.getItem("hr_name")||"";$("#hire").value=localStorage.getItem("hr_hire")||""}catch(e){}
 
@@ -173,9 +171,8 @@ function applyParsed(r){
   if(r.names.length>1){return {w:[`여러 명(${r.names.join(", ")})의 내용이 섞여 있어요. 한 사람 내용만 붙여넣어 주세요.`],l:[]}}
   if(r.name){$("#name").value=r.name;L.push(`이름 ${r.name}`)}else W.push("이름을 찾지 못했어요. 직접 선택해주세요.");
   if(r.hire){$("#hire").value=r.hire;L.push(`입사일 ${r.hire}`)}else W.push("입사일을 찾지 못했어요. 직접 입력해주세요.");
-  if(r.leave!=null){$("#leave").value=r.leave;L.push(`월차·연차 사용 ${fmt(r.leave)}일`)}
-  if(r.cuse!=null){$("#cuse").value=r.cuse;L.push(`대휴 사용 ${fmt(r.cuse)}일`)}
-  if(r.leave==null)W.push("사용한 월차·연차 일수를 찾지 못했어요. 직접 입력해주세요.");
+  if(r.leave!=null||r.cuse!=null){const u=(r.leave||0)+(r.cuse||0);$("#useL").innerHTML="";$("#uextra").value=u||"";L.push(`쓴 휴가 ${fmt(u)}일 (날짜는 직접 추가해주세요)`)}
+  else W.push("사용한 휴가를 찾지 못했어요. 직접 입력해주세요.");
   $("#earnL").innerHTML="";r.earn.forEach(d=>addRow(d.date,d.days));
   if(r.earn.length)L.push(`대휴 발생 날짜 ${r.earn.length}건`);
   if(r.extra){$("#extra").value=r.extra;L.push(`대휴 발생(날짜 미상) ${fmt(r.extra)}일`)}
@@ -194,22 +191,25 @@ $("#tex").onclick=()=>{$("#ttxt").value=`${NAMES[6]||"홍길동"}\n입사일 202
 /* ---- 제출 ---- */
 let last="";
 $("#go").onclick=async()=>{
-  const errs=[],name=$("#name").value,hire=$("#hire").value,lv=$("#leave").value;
-  if(!name)errs.push("이름을 선택해주세요.");if(!hire)errs.push("입사일을 입력해주세요.");if(lv==="")errs.push("올해 사용한 월차·연차 일수를 입력해주세요. (없으면 0)");
+  const errs=[],name=$("#name").value,hire=$("#hire").value;
+  if(!name)errs.push("이름을 선택해주세요.");if(!hire)errs.push("입사일을 입력해주세요.");
   $("#errs").innerHTML=errs.map(e=>`<div class="err">${e}</div>`).join("");
   if(errs.length){window.scrollTo({top:0,behavior:"smooth"});return}
   const asOf=iso(new Date());
-  const earnRows=[...document.querySelectorAll("#earnL .item")].map(r=>({date:r.querySelector(".dt").value,days:+r.querySelector(".dy").value})).filter(r=>r.date);
-  const extra=+$("#extra").value||0;if(extra>0)earnRows.push({date:"날짜 미기입",days:extra});
-  const cu=$("#cuse").value;
+  const rowsOf=s=>[...document.querySelectorAll(s+" .item")].map(r=>({date:r.querySelector(".dt").value,days:+r.querySelector(".dy").value,...(r.dataset.k?{k:r.dataset.k}:{})})).filter(r=>r.date).sort((a,b)=>a.date<b.date?-1:1);
+  const earnRows=rowsOf("#earnL"),useRows=rowsOf("#useL");
+  const ex=+$("#extra").value||0;if(ex>0)earnRows.push({date:"날짜 미기입",days:ex});
+  const ux=+$("#uextra").value||0,uc=+$("#uextra").dataset.c||0;
+  if(ux>0){if(uc>0&&ux===+$("#uextra").dataset.o){useRows.push({date:"날짜 미기입",days:ux-uc});useRows.push({date:"날짜 미기입",days:uc,k:"c"})}else useRows.push({date:"날짜 미기입",days:ux})}
   const plan=[];const pld=+$("#pld").value||0,pldt=$("#pldt").value.trim(),pcd=+$("#pcd").value||0,pcdt=$("#pcdt").value.trim();
   if(pld||pldt)plan.push({kind:"leave",date:pldt||"날짜 미정",days:pld||1});
   if(pcd||pcdt)plan.push({kind:"comp_use",date:pcdt||"날짜 미정",days:pcd||1});
-  const payload={v:1,ts:Date.now(),name,hire,asOf,leaveUsed:+lv||0,earn:earnRows.length?earnRows:null,use:cu===""?null:(+cu>0?[{date:`누적 (${asOf} 기준)`,days:+cu}]:[]),plan};
+  const payload={v:2,ts:Date.now(),name,hire,asOf,used:useRows,earn:earnRows,plan};
   const bytes=new TextEncoder().encode(JSON.stringify(payload));let bin="";bytes.forEach(c=>bin+=String.fromCharCode(c));
   const code=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  last=`[휴가·대휴 현황] ${name}\n입사일 ${hire}\n사용한 월차·연차 ${fmt(payload.leaveUsed)}일${cu!==""?` / 대휴 사용 ${fmt(+cu)}일`:""} (${asOf} 기준)\n`+
-    (earnRows.length?`대휴 발생 ${earnRows.map(x=>`${x.date}${x.days===0.5?"(반일)":""}${x.date==="날짜 미기입"?` ${fmt(x.days)}일`:""}`).join(", ")}\n`:"")+
+  const L=a=>a.map(x=>`${x.date}${x.days===0.5?"(반일)":""}${x.date==="날짜 미기입"?` ${fmt(x.days)}일`:""}`).join(", ");
+  const tot=a=>a.reduce((t,x)=>t+x.days,0);
+  last=`[휴가 현황] ${name}\n입사일 ${hire}\n쓴 휴가 ${fmt(tot(useRows))}일${useRows.length?` : ${L(useRows)}`:""}\n대휴 발생 ${fmt(tot(earnRows))}일${earnRows.length?` : ${L(earnRows)}`:""}\n`+
     (plan.length?`예정 ${plan.map(p=>`${p.kind==="comp_use"?"대휴":"휴가"} ${fmt(p.days)}일(${p.date})`).join(", ")}\n`:"")+`#HR1:${code}`;
   try{localStorage.setItem("hr_name",name);localStorage.setItem("hr_hire",hire);localStorage.setItem("hr_last",JSON.stringify({name,at:asOf,msg:last.replace(/\n?#HR1:.*$/,"")}))}catch(e){}
   $("#msg").textContent=last;$("#formv").hidden=true;$("#done").hidden=false;window.scrollTo(0,0);
@@ -231,8 +231,8 @@ const ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 function calcT(S,e){
   const t=new Date(),asOf=S.asOf?pdt(S.asOf):new Date(t.getFullYear(),t.getMonth(),t.getDate());
   const ys=new Date(S.year,0,1),ye=new Date(S.year,11,31),off=+S.offset||0,hire=pdt(e.hire);let mc=0,ac=0,next=null;
-  if(hire){const incl=addD(addM(hire,12),off)>=ys;
-    for(let k=1;k<=S.monthlyMax;k++){const d=addD(addM(hire,k),off);if(incl&&d<=asOf)mc++;else if(d>asOf&&(!next||d<next))next=d}
+  if(hire){/* 월차(1년 미만)는 집계연도 안에 발생한 달만 1일씩, 연차(1년 이상)는 1.25일씩 — 같은 달에 둘이 동시에 생기지 않음 */
+    for(let k=1;k<=S.monthlyMax;k++){const d=addD(addM(hire,k),off);if(d>=ys&&d<=ye&&d<=asOf)mc++;else if(d>asOf&&(!next||d<next))next=d}
     for(let j=0;j<240;j++){const d=addD(addM(hire,12+j),off);if(d>asOf){if(!next||d<next)next=d;break}if(d<=ye&&d>=ys)ac++}}
   let M=mc*S.monthlyRate+(+e.monthlyAdj||0),A=ac*S.annualRate;const mT=M,aT=A;
   const sum=(k,pl)=>(e.entries||[]).filter(x=>x.kind===k&&!!x.planned===pl).reduce((s,x)=>s+(+x.days||0),0);
@@ -284,7 +284,10 @@ async function fillMine(){
   const sum=a=>a.reduce((s,x)=>s+(+x.days||0),0);
   const validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&(+x.days===1||+x.days===0.5)&&!/이월/.test(x.memo||"");
   if(e.hire)$("#hire").value=e.hire;
-  $("#leave").value=sum(S("leave",false))||0;$("#cuse").value=sum(S("comp_use",false))||0;
+  $("#useL").innerHTML="";let ux=0;
+  let uc=0;
+  [...S("leave",false).map(x=>({...x,c:0})),...S("comp_use",false).map(x=>({...x,c:1}))].sort((a,b)=>String(a.date)<String(b.date)?-1:1).forEach(x=>{if(validDate(x))addRow(x.date,+x.days,"#useL",x.c?"c":"");else{ux+=+x.days||0;if(x.c)uc+=+x.days||0}});
+  ux=Math.round(ux*100)/100;$("#uextra").value=ux||"";$("#uextra").dataset.o=ux;$("#uextra").dataset.c=uc;
   $("#earnL").innerHTML="";const earn=S("comp_earn",false);let extra=0;
   earn.forEach(x=>{if(validDate(x))addRow(x.date,+x.days);else extra+=+x.days||0});
   $("#extra").value=extra?Math.round(extra*100)/100:"";
