@@ -73,10 +73,690 @@
     {
       "id": "e104",
       "name": "임하은",
-      "hire": "",
+      "hire": "2025-02-11",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2025-06-13",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-10-10",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-12-15",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-12-16",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-11-28",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-01-02",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-12-31",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-02-19",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-02-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-03-10",
+          "days": 0.25,
+          "planned": false,
+          "memo": "스포츠안전재단 제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-03-12",
+          "days": 0.25,
+          "planned": false,
+          "memo": "스포츠안전재단 제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-03-13",
+          "days": 0.625,
+          "planned": false,
+          "memo": "스포츠안전재단 제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-03-19",
+          "days": 0.25,
+          "planned": false,
+          "memo": "국립농업박물관 제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-03-20",
+          "days": 0.625,
+          "planned": false,
+          "memo": "국립농업박물관 제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-04-07",
+          "days": 0.5,
+          "planned": false,
+          "memo": "스포츠안전재단 착수보고서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-04-21",
+          "days": 0.25,
+          "planned": false,
+          "memo": "스포츠안전재단 카드뉴스 기획 & aT 스튜디오 영상 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-04-22",
+          "days": 0.25,
+          "planned": false,
+          "memo": "스포츠안전재단 카드뉴스 업로드"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-04-23",
+          "days": 0.625,
+          "planned": false,
+          "memo": "해양환경공단 KSPO 인천 촬영지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-02",
+          "days": 1.0,
+          "planned": false,
+          "memo": "스포츠안전재단 카드뉴스 제작 및 업로드"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-14",
+          "days": 0.125,
+          "planned": false,
+          "memo": "경기자동차고등학교 실습생 관리"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-17",
+          "days": 1.0,
+          "planned": false,
+          "memo": "스포츠안전재단 기획, 토요일 근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-19",
+          "days": 0.25,
+          "planned": false,
+          "memo": "스포츠안전재단 카드뉴스 제작 및 업로드"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-20",
+          "days": 0.375,
+          "planned": false,
+          "memo": "해양환경공단 양양 촬영지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-21",
+          "days": 0.375,
+          "planned": false,
+          "memo": "해양환경공단 양양 촬영지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-24",
+          "days": 1.0,
+          "planned": false,
+          "memo": "스포츠안전재단 영상 및 디자인 편집, 토요일 근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-31",
+          "days": 1.0,
+          "planned": false,
+          "memo": "스포츠안전재단 영상 및 디자인 편집, 토요일 근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-06-04",
+          "days": 0.25,
+          "planned": false,
+          "memo": "스포츠안전재단 팟캐스트 촬영"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-06-10",
+          "days": 0.625,
+          "planned": false,
+          "memo": "스포츠안전재단 홍보대사 팟캐스트 편집"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-06-17",
+          "days": 0.375,
+          "planned": false,
+          "memo": "스포츠안전재단 홍보대사 팟캐스트 편집"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-06-18",
+          "days": 0.125,
+          "planned": false,
+          "memo": "스포츠안전재단 홍보대사 팟캐스트 편집"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-07-03",
+          "days": 0.125,
+          "planned": false,
+          "memo": "스포츠안전재단 월간보고 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-07-10",
+          "days": 0.375,
+          "planned": false,
+          "memo": "스포츠안전재단 15주년 행사"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-07-12",
+          "days": 1.25,
+          "planned": false,
+          "memo": "스포츠안전재단 대전 KBO 올스타전"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-07-22",
+          "days": 0.125,
+          "planned": false,
+          "memo": "스포츠안전재단 카드뉴스 제작 및 업로드"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-07-24",
+          "days": 0.25,
+          "planned": false,
+          "memo": "스포츠안전재단 카드뉴스 제작 및 업로드"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-07-25",
+          "days": 0.625,
+          "planned": false,
+          "memo": "스포츠안전재단 온열질환 캠페인 촬영"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-07-30",
+          "days": 0.5,
+          "planned": false,
+          "memo": "스포츠안전재단 온열질환 캠페인 촬영"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-08-04",
+          "days": 0.125,
+          "planned": false,
+          "memo": "스포츠안전재단 카드뉴스 제작 및 업로드"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-08-08",
+          "days": 0.125,
+          "planned": false,
+          "memo": "스포츠안전재단 유튜브 썸네일 작업 (대전 KBO 올스타전 온열질환 영상"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-08-26",
+          "days": 0.375,
+          "planned": false,
+          "memo": "스포츠안전재단 카드뉴스 제작 및 업로드 / 창고정리"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-08-27",
+          "days": 0.125,
+          "planned": false,
+          "memo": "스포츠안전재단 대학생 크리에이터 면접"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-08",
+          "days": 0.125,
+          "planned": false,
+          "memo": "스포츠안전재단 월간보고 준비"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-13",
+          "days": 1.0,
+          "planned": false,
+          "memo": "부산슈퍼 그랜드오픈 지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": "스포츠안전드림 워크샵"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-10-31",
+          "days": 1.0,
+          "planned": false,
+          "memo": "스포츠안전재단 전국장애인체전 부산 출장"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": "스포츠안전재단 엘리시안 촬영 출장"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-03-09",
+          "days": 0.5,
+          "planned": false,
+          "memo": "고양어린이박물관 제안서"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-03-12",
+          "days": 0.5,
+          "planned": false,
+          "memo": "크릭앤리버 제안서"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-03-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": "열린여행 팝업스토어"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-03-22",
+          "days": 1.0,
+          "planned": false,
+          "memo": "열린여행 팝업스토어"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-06",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도서관 출근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-02",
+          "days": 1.0,
+          "planned": false,
+          "memo": "포천 펫스타 행사 지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-03",
+          "days": 1.0,
+          "planned": false,
+          "memo": "포천 펫스타 행사 지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-09",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도서관 출근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-23",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도서관 출근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도서관 출근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-10",
+          "days": 0.5,
+          "planned": false,
+          "memo": "경기도서관 야근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도서관 출근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-19",
+          "days": 0.5,
+          "planned": false,
+          "memo": "경기도서관 출근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-08",
+          "days": 1.0,
+          "planned": false,
+          "memo": "해양폐기물 속초 출장"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-13",
+          "days": 0.5,
+          "planned": false,
+          "memo": "경기도서관 야간 근무 지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-15",
+          "days": 1.0,
+          "planned": false,
+          "memo": "해양폐기물 부산 출장"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-22",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도서관 낭독극 행사 지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-29",
+          "days": 1.0,
+          "planned": false,
+          "memo": "해양폐기물 을왕리 출장"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-03-07",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-03-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-03-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-03-28",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-04-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-04-08",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-04-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-04-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-04-25",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-05-09",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-05-16",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-05-23",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-05-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-07-11",
+          "days": 0.375,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-07-29",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-08-05",
+          "days": 0.125,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-08-13",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-08-14",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-08-19",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-09-09",
+          "days": 0.125,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-09-19",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-12-05",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-05-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-23",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-29",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-07-06",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-07-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-07-31",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-10",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-14",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-31",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-09-01",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        }
+      ],
       "group": "한에원 401호",
       "title": "파트장"
     },
@@ -175,10 +855,228 @@
     {
       "id": "e105",
       "name": "장은영",
-      "hire": "",
+      "hire": "2025-10-13",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-01-02",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-03-18",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-24",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-05",
+          "days": 0.5,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-06",
+          "days": 0.75,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-08",
+          "days": 0.75,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-09",
+          "days": 0.5,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-10",
+          "days": 0.625,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-11",
+          "days": 0.7292,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-12",
+          "days": 0.6875,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도미디어교육센터 서포터즈 행사"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-27",
+          "days": 1.0,
+          "planned": false,
+          "memo": "국민소통참여단, 한양여대 입시홍보 제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-23",
+          "days": 0.5,
+          "planned": false,
+          "memo": "경기도서관 프로그램(ai와 크로마키로 나만의 포스터 만들기) 보조강사"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-30",
+          "days": 0.75,
+          "planned": false,
+          "memo": "경기도교육청미디어교육센터 (영상제작 피드백 플립러닝 교육) 보조강사 (6시간"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-06-13",
+          "days": 0.5,
+          "planned": false,
+          "memo": "경기도교육청미디어교육센터 (제작지원단 캠페인) 보조강사"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-20",
+          "days": 0.5,
+          "planned": false,
+          "memo": "용인 홍보 제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-08",
+          "days": 1.0,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-09",
+          "days": 1.0,
+          "planned": false,
+          "memo": "제안서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-11",
+          "days": 0.5,
+          "planned": false,
+          "memo": "부평 제안서 작성 (4시간"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-01-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-01-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-02-19",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-02-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-05-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-23",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-24",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-25",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-07-24",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-13",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-24",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-25",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "한에원 401호",
       "title": "매니저"
     },
@@ -231,10 +1129,123 @@
     {
       "id": "e106",
       "name": "이승윤",
-      "hire": "",
+      "hire": "2026-02-02",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-05-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-06-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-03-12",
+          "days": 0.5,
+          "planned": false,
+          "memo": "제안서(크릭앤리버) 제안서 야근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도교육청미디어센터 주말 근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-10",
+          "days": 0.5,
+          "planned": false,
+          "memo": "경기도서관 프로그램 세팅 야근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-25",
+          "days": 0.5,
+          "planned": false,
+          "memo": "경기도교육청미디어센터 주말 오후 근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-01",
+          "days": 0.5,
+          "planned": false,
+          "memo": "경기도교육청미디어센터 주말 오후 근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-08",
+          "days": 1.0,
+          "planned": false,
+          "memo": "청온 스튜디오 주말 근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-15",
+          "days": 1.0,
+          "planned": false,
+          "memo": "주말 부산 출장"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-06-08",
+          "days": 0.1875,
+          "planned": false,
+          "memo": "정량 서류 작성 야근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-06-19",
+          "days": 0.125,
+          "planned": false,
+          "memo": "정량 서류 작성 야근"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-09",
+          "days": 0.125,
+          "planned": false,
+          "memo": "AI 교육 크레딧 세팅·엑셀 정리"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-07-30",
+          "days": 0.5,
+          "planned": false,
+          "memo": "2026.07.25. 경기도교육청미디어센터 주말근무"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-07-31",
+          "days": 0.5,
+          "planned": false,
+          "memo": "2026.03.12. 제안서(크릭앤리버) 제안서 야근"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-07-31",
+          "days": 0.5,
+          "planned": false,
+          "memo": "2026.07.10. 경기도서관 프로그램 세팅 야근"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": "2026.08.15. 주말 부산 출장"
+        }
+      ],
       "group": "한에원 401호",
       "title": "매니저"
     },
@@ -251,10 +1262,25 @@
     {
       "id": "e108",
       "name": "김민서",
-      "hire": "",
+      "hire": "2026-05-12",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-07-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "한에원 401호",
       "title": "매니저"
     },
@@ -271,40 +1297,366 @@
     {
       "id": "e110",
       "name": "김태성",
-      "hire": "",
+      "hire": "2024-03-08",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. 2026년 이전 연·월차 사용 13일은 집계 제외",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-02-12",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-03-09",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-04-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-04-24",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-04-27",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-05-29",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-06-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-03",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-06",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-22",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-19",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-03-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": "잠실 지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-05-24",
+          "days": 0.5,
+          "planned": false,
+          "memo": "스튜디오 에어컨 청소 대체 근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-08-24",
+          "days": 1.0,
+          "planned": false,
+          "memo": "판교 이사지원"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": "스튜디오 미디어월 작업 대체 근무"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-04-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-08-28",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-09-01",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2025-11-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "목동 스튜디오",
       "title": "PD"
     },
     {
       "id": "e111",
       "name": "서인하",
-      "hire": "",
+      "hire": "2025-10-01",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2025-12-29",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-02-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-03-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-04-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-05-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-05-07",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-05-08",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-06-29",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-24",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-25",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-26",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-28",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        }
+      ],
       "group": "목동 스튜디오",
       "title": "PD"
     },
     {
       "id": "e112",
       "name": "백우진",
-      "hire": "",
+      "hire": "2026-01-02",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-01-16",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-02-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-02-23",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-03-16",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-05-26",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-06-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-27",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-27",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        }
+      ],
       "group": "목동 스튜디오",
       "title": "PD"
     },
     {
       "id": "e113",
       "name": "진신우",
-      "hire": "",
+      "hire": "2026-03-03",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-04-17",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-05-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-06-12",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-27",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        }
+      ],
       "group": "목동 스튜디오",
       "title": "PD"
     },
@@ -321,10 +1673,410 @@
     {
       "id": "e115",
       "name": "이은현",
-      "hire": "",
+      "hire": "2025-02-11",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2025-03-07",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-03-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-03-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-03-28",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-04-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-04-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-04-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-04-25",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-05-09",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-05-16",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-05-23",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-05-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-10",
+          "days": 0.375,
+          "planned": false,
+          "memo": "부산슈퍼 매장 내부 디자인 및 광고 예산"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-11",
+          "days": 0.5,
+          "planned": false,
+          "memo": "부산슈퍼 매장 내부 디자인 및 광고 예산"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-12",
+          "days": 0.625,
+          "planned": false,
+          "memo": "부산슈퍼 오픈전날 이벤트 및 오픈 준비"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-13",
+          "days": 1.125,
+          "planned": false,
+          "memo": "부산슈퍼 그랜드 오픈 지원 및 사진 보정 및 릴스 편집"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-16",
+          "days": 0.375,
+          "planned": false,
+          "memo": "부산슈퍼 지면광고 디자인 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-17",
+          "days": 0.25,
+          "planned": false,
+          "memo": "부산슈퍼 보도자료 작성 및 지면 광고 디자인 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-18",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 페어링바 배너 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-19",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 부산맥주 운영계획안 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-21",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 부산맥주 카드뉴스 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-23",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 추석 휴무 안내 및 운영시간 변동 카드뉴스 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-24",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 9월 보고서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-25",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 보도자료 작성 및 배포"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-09-29",
+          "days": 0.25,
+          "planned": false,
+          "memo": "부산슈퍼 오픈형 상시 배너 제작 및 수정, 민생회복지원금 카드뉴스 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-10-14",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "15 부산슈퍼 릴스 제작 및 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-10-15",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "15 부산슈퍼 릴스 제작 및 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-10-16",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "20 부산슈퍼 미식/시음 이벤트 준비"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-10-20",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "20 부산슈퍼 미식/시음 이벤트 준비"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-10-17",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산 슈퍼 카드뉴스 2개 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-14",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "26 부산슈퍼 크리스마스 이벤트 기획 및 카드뉴스 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-26",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "26 부산슈퍼 크리스마스 이벤트 기획 및 카드뉴스 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-17",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 수능 이벤트 준비 및 선물 포장"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-24",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 연말 감사 이벤트 관련 회의 진행"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-25",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 미식/시음 이벤트 지원 및 촬영"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-27",
+          "days": 0.125,
+          "planned": false,
+          "memo": "12.04 부산슈퍼 연말 감사 이벤트 기획 및 카드뉴스 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-04",
+          "days": 0.125,
+          "planned": false,
+          "memo": "12.04 부산슈퍼 연말 감사 이벤트 기획 및 카드뉴스 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-11-28",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 크리스마스 이벤트 기획, 릴스 촬영"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-02",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 크리스마스 이벤트 릴스 및 카드뉴스 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-03",
+          "days": 0.25,
+          "planned": false,
+          "memo": "부산슈퍼 결과 보고서 초안 작성 및 아카이브 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-05",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "09 부산슈퍼 인수인계 파일 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-09",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "09 부산슈퍼 인수인계 파일 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-11",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "19 부산슈퍼 결과 보고서 초안 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-19",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "19 부산슈퍼 결과 보고서 초안 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-23",
+          "days": 0.1875,
+          "planned": false,
+          "memo": "02.13 서울관광재단 중국어 번역 요청건 수정 및 미디어아트 오류 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-02-13",
+          "days": 0.1875,
+          "planned": false,
+          "memo": "02.13 서울관광재단 중국어 번역 요청건 수정 및 미디어아트 오류 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2025-12-29",
+          "days": 0.125,
+          "planned": false,
+          "memo": "부산슈퍼 결과보고서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-01-05",
+          "days": 0.625,
+          "planned": false,
+          "memo": "서울관광플라자 서울 온라인 미디어 센터 착수보고서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-02-24",
+          "days": 0.125,
+          "planned": false,
+          "memo": "서울관광재단 행사 영상 제작 및 미디어아트 제작/수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-22",
+          "days": 0.375,
+          "planned": false,
+          "memo": "서울관광재단 행사 영상 제작 및 미디어아트 제작/수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-28",
+          "days": 0.125,
+          "planned": false,
+          "memo": "서울관광재단 창립기념일 영상 제작"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-06-09",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "10 한국관광스타트업 협회, SHA 원우회 스튜디오 교육"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-06-10",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "10 한국관광스타트업 협회, SHA 원우회 스튜디오 교육"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-29",
+          "days": 0.25,
+          "planned": false,
+          "memo": "서울관광재단 월간보고서 작성"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-31",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "서울관광재단 서울 온라인 미디어 센터 교육 운영 결과 전달"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-24",
+          "days": 0.25,
+          "planned": false,
+          "memo": "서울관광재단 교육 결과 보고서 작성"
+        },
+        {
+          "kind": "comp_use",
+          "date": "누적",
+          "days": 19.125,
+          "planned": false,
+          "memo": "총 221.5시간 중 153시간 사용하여 68.5시간 남았습니다. 칸이 넘쳐서 이렇게 남겨요"
+        }
+      ],
       "group": "종로 사무실",
       "title": "매니저"
     },
@@ -341,19 +2093,132 @@
     {
       "id": "e117",
       "name": "임소미",
-      "hire": "",
+      "hire": "2026-01-12",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-02-10",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-04-17",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-06-26",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-02-13",
+          "days": 0.3125,
+          "planned": false,
+          "memo": "미디어아트 중국어 번역 요청건 수정 및 미디어아트 전광판 송출 오류 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-02-24",
+          "days": 0.125,
+          "planned": false,
+          "memo": "서울관광재단 행사 미디어아트 송출 업무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-22",
+          "days": 0.375,
+          "planned": false,
+          "memo": "서울관광재단 행사 영상 제작 및 미디어아트 제안건 제작/수정 업무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-28",
+          "days": 0.125,
+          "planned": false,
+          "memo": "서울관광재단 창립기념일 행사 준비"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-06-09",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "한국관광스타트업협회 정기총회 지원 및 스튜디오 체험 교육 진행"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-06-10",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "SHA 총원우회 지원 및 스튜디오 체험 교육 진행"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-29",
+          "days": 0.0625,
+          "planned": false,
+          "memo": "8월 미디어아트 KPI 데이터 정리/보고 및 구형 전광판 송출 오류 수정"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-24",
+          "days": 0.25,
+          "planned": false,
+          "memo": "서울관광재단 9월 미디어아트 제안건 제작/수정 업무"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-02-26",
+          "days": 0.125,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-07-06",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-18",
+          "days": 0.375,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "종로 사무실",
       "title": "매니저"
     },
     {
       "id": "e118",
       "name": "조해미",
-      "hire": "",
+      "hire": "2026-06-23",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
+      "memo": "설문(8/24~28 응답) 기준. ",
       "entries": [],
       "group": "종로 사무실",
       "title": "매니저"
@@ -361,20 +2226,225 @@
     {
       "id": "e119",
       "name": "윤여훈",
-      "hire": "",
+      "hire": "2025-01-13",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2025-04-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-04-23",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-04-24",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-04-25",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-05-16",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-08-28",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-09-01",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-11-07",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-11-13",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-11-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-01-07",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-01-21",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-02-03",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-03-09",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-06-01",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-06-22",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-03",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-24",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-29",
+          "days": 0.25,
+          "planned": false,
+          "memo": "월간 보고 작성"
+        }
+      ],
       "group": "서울도시제조허브 성수 스튜디오",
       "title": "PD"
     },
     {
       "id": "e120",
       "name": "안지성",
-      "hire": "",
+      "hire": "2025-03-14",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2025-07-28",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-11-07",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-12-10",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-12-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2025-12-12",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-05",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-04",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기교육청미디어센터"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-04-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "서울도시제조허브 성수 스튜디오",
       "title": "PD"
     },
@@ -401,80 +2471,347 @@
     {
       "id": "e123",
       "name": "이혜원",
-      "hire": "",
+      "hire": "2026-03-03",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-08-25",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-26",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-06",
+          "days": 0.5,
+          "planned": false,
+          "memo": "해양환경공단 국민소통 참여단 발대식 답사"
+        }
+      ],
       "group": "경기도교육청미디어교육센터",
       "title": "PD"
     },
     {
       "id": "e124",
       "name": "김현배",
-      "hire": "",
+      "hire": "2026-03-24",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-08-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-22",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "경기도교육청미디어교육센터",
       "title": "PD"
     },
     {
       "id": "e125",
       "name": "유태종",
-      "hire": "",
+      "hire": "2026-03-03",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-06-12",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-18",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-19",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "경기도교육청미디어교육센터",
       "title": "PD"
     },
     {
       "id": "e126",
       "name": "박제상",
-      "hire": "",
+      "hire": "2026-03-16",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-06-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-27",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-09-01",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-09-02",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-09-03",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-09-04",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        }
+      ],
       "group": "경기도교육청미디어교육센터",
       "title": "PD"
     },
     {
       "id": "e127",
       "name": "이주원",
-      "hire": "",
+      "hire": "2026-05-11",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-07-10",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-21",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-24",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-23",
+          "days": 0.75,
+          "planned": false,
+          "memo": "플립러닝 행사 보조"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-30",
+          "days": 1.0,
+          "planned": false,
+          "memo": "플립러닝 행사 보조"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-01",
+          "days": 0.75,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-29",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "경기도교육청미디어교육센터",
       "title": "사원"
     },
     {
       "id": "e128",
       "name": "이진혁",
-      "hire": "",
+      "hire": "2026-03-03",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-06-26",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-28",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-29",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-08",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "경기 청온 남부 스튜디오",
       "title": "PD"
     },
     {
       "id": "e129",
       "name": "박태진",
-      "hire": "",
+      "hire": "2026-07-26",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-17",
+          "days": 1.0,
+          "planned": false,
+          "memo": "낭독극 리허설"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-21",
+          "days": 0.125,
+          "planned": false,
+          "memo": "낭독극 공연세팅"
+        }
+      ],
       "group": "경기도서관 스튜디오",
       "title": "주임"
     },
     {
       "id": "e130",
       "name": "김지우",
-      "hire": "",
+      "hire": "2026-03-11",
       "monthlyAdj": 0,
-      "memo": "입사일 입력 필요",
-      "entries": [],
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-08-30",
+          "days": 1.0,
+          "planned": true,
+          "memo": "3월 월차 사용"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-04-06",
+          "days": 1.0,
+          "planned": false,
+          "memo": "경기도서관 대관 테스트"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-05-28",
+          "days": 0.125,
+          "planned": false,
+          "memo": "예약시스템 문제 해결 추가근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-06-05",
+          "days": 0.25,
+          "planned": false,
+          "memo": "이용자 민원 해결 추가근무"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-16",
+          "days": 0.5,
+          "planned": false,
+          "memo": "야간 추가근무"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-11",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-06-11",
+          "days": 0.375,
+          "planned": false,
+          "memo": ""
+        }
+      ],
       "group": "경기도서관 스튜디오",
       "title": "PD"
     },
@@ -507,6 +2844,273 @@
       "entries": [],
       "group": "국립현대미술관 어린이미술관",
       "title": "선생님"
+    },
+    {
+      "id": "e201",
+      "name": "박상원",
+      "title": "",
+      "group": "미지정",
+      "hire": "2026-08-05",
+      "monthlyAdj": 0,
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": []
+    },
+    {
+      "id": "e202",
+      "name": "박재희",
+      "title": "",
+      "group": "미지정",
+      "hire": "2026-02-26",
+      "monthlyAdj": 0,
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-06-12",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-01",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-03",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-06",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-27",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-08",
+          "days": 0.5,
+          "planned": false,
+          "memo": "고양 단편영화 제작지원단 촬영"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-22",
+          "days": 0.5,
+          "planned": false,
+          "memo": "음원발매 제작지원단 센터"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-13",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "e203",
+      "name": "박재희_02",
+      "title": "",
+      "group": "미지정",
+      "hire": "2026-04-01",
+      "monthlyAdj": 0,
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-06-12",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-01",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-03",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-06",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-27",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-13",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-08-14",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-08",
+          "days": 0.5,
+          "planned": false,
+          "memo": "단편영화 파주 촬영"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-22",
+          "days": 0.5,
+          "planned": false,
+          "memo": "음원발매 제작지원단"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-13",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        }
+      ]
+    },
+    {
+      "id": "e204",
+      "name": "김태준",
+      "title": "",
+      "group": "미지정",
+      "hire": "2026-06-01",
+      "monthlyAdj": 0,
+      "memo": "설문(8/24~28 응답) 기준. ",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "6월 월차",
+          "days": 1.0,
+          "planned": false,
+          "memo": "날짜 미기입(월차 1일로 처리)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-07",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "leave",
+          "date": "2026-07-08",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-06",
+          "days": 0.5,
+          "planned": false,
+          "memo": "DDP 사전답사"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-20",
+          "days": 1.0,
+          "planned": false,
+          "memo": "방학 팀프로젝트 1주차"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-27",
+          "days": 1.0,
+          "planned": false,
+          "memo": "방학 팀프로젝트 2주차"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-03",
+          "days": 1.0,
+          "planned": false,
+          "memo": "방학 팀프로젝트 3주차"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-08-10",
+          "days": 1.0,
+          "planned": false,
+          "memo": "방학 팀프로젝트 4주차"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-18",
+          "days": 0.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-25",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-26",
+          "days": 1.0,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-27",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-28",
+          "days": 1.0,
+          "planned": true,
+          "memo": ""
+        }
+      ]
     }
   ]
 }
