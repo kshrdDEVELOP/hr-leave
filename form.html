@@ -72,7 +72,8 @@ pre{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:1
 
   <div class="card"><h2><span class="n">1</span>누구세요?</h2>
    <div class="two"><div><label class="f">이름</label><select id="name"><option value="">선택</option></select></div>
-   <div><label class="f">입사일</label><input id="hire" type="date"></div></div></div>
+   <div><label class="f">입사일</label><input id="hire" type="date"></div></div>
+   <div id="mine"></div></div>
 
   <div class="card"><h2><span class="n">2</span>올해 사용한 휴가</h2>
    <p class="sub">지금까지 쓴 일수만 적어주세요. 반일은 0.5</p>
@@ -266,6 +267,39 @@ async function loadTeam(){
   catch(e){try{TD=await (await fetch("data.json?t="+Date.now())).json()}catch(e2){$("#tview").innerHTML='<div class="err">현황을 불러오지 못했어요.</div>';return}}
   renderTeam();
 }
+
+/* ---- 이름 선택 시 내 기록 불러와 채우기 ---- */
+async function getTD(){
+  if(TD)return TD;
+  try{const r=await fetch(`https://api.github.com/repos/kshrdDEVELOP/hr-leave/contents/data.json?ref=main&t=${Date.now()}`,{headers:{Accept:"application/vnd.github.raw+json"}});
+    if(!r.ok)throw 0;TD=await r.json()}
+  catch(e){try{TD=await (await fetch("data.json?t="+Date.now())).json()}catch(e2){TD=null}}
+  return TD}
+const md=s=>{const m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||"");return m?`${+m[1]}/${+m[2]}`:s};
+async function fillMine(){
+  const nm=$("#name").value,box=$("#mine");box.innerHTML="";if(!nm)return;
+  const T=await getTD();const e=T&&T.employees.find(x=>x.name===nm);
+  if(!e||(!e.hire&&!(e.entries||[]).length)){box.innerHTML='<div class="okb warn" style="margin-top:12px">아직 등록된 내용이 없어요. 아래를 입력해주세요.</div>';return}
+  const en=e.entries||[],S=(k,pl)=>en.filter(x=>x.kind===k&&!!x.planned===pl);
+  const sum=a=>a.reduce((s,x)=>s+(+x.days||0),0);
+  const validDate=x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&(+x.days===1||+x.days===0.5)&&!/이월/.test(x.memo||"");
+  if(e.hire)$("#hire").value=e.hire;
+  $("#leave").value=sum(S("leave",false))||0;$("#cuse").value=sum(S("comp_use",false))||0;
+  $("#earnL").innerHTML="";const earn=S("comp_earn",false);let extra=0;
+  earn.forEach(x=>{if(validDate(x))addRow(x.date,+x.days);else extra+=+x.days||0});
+  $("#extra").value=extra?Math.round(extra*100)/100:"";
+  const pl=S("leave",true),pc=S("comp_use",true);
+  $("#pld").value=sum(pl)||"";$("#pldt").value=pl.map(x=>md(x.date)).join(", ");
+  $("#pcd").value=sum(pc)||"";$("#pcdt").value=pc.map(x=>md(x.date)).join(", ");
+  const c=calcT(T.settings,e);
+  box.innerHTML=`<div class="okb" style="margin-top:12px">✅ <b>${esc(nm)}</b>님의 현재 기록을 아래에 채워뒀어요. 빠지거나 틀린 게 있으면 고쳐서 보내주세요.<br>
+   <span style="color:#444">현재 잔여 <b>${fxx(c.now.total)}일</b> (월차 ${fxx(c.now.m)} · 연차 ${fxx(c.now.a)} · 대휴 ${fxx(c.now.comp)})</span></div>`;
+}
+$("#name").addEventListener("change",fillMine);
+(async()=>{const T=await getTD();
+  if(T){const cur=$("#name").value;$("#name").innerHTML='<option value="">선택</option>'+T.employees.map(x=>`<option>${esc(x.name)}</option>`).join("");
+    $("#name").value=T.employees.some(x=>x.name===cur)?cur:""}
+  if($("#name").value)fillMine()})();
 </script>
 </body>
 </html>
