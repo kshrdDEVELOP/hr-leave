@@ -236,7 +236,7 @@ $("#copy").onclick=async()=>{const t=$("#msg").textContent;try{await navigator.c
 const backToForm=()=>{$("#done").hidden=true;$("#formv").hidden=false;fillMine()};
 $("#back").onclick=backToForm;$("#back2").onclick=backToForm;$("#seeAll").onclick=()=>{doneShown=false;$("#done").hidden=true;show(true)};
 /* ---- 직원 제출 서버 (Google Apps Script) ---- */
-const SUBS_URL="";   // 배포 후 웹 앱 URL 을 여기에 넣습니다
+const SUBS_URL="https://script.google.com/macros/s/AKfycbz5yE6erafR7US-mCdwBMFBtPR3B6O9iK4_VhJauz4UyEtUl5sTuFMpBEe4itz_YPJNug/exec";   // 배포 후 웹 앱 URL 을 여기에 넣습니다
 if(SUBS_URL)document.getElementById("go").textContent="제출하기";
 async function fetchSubs(){if(!SUBS_URL)return {};
   try{const r=await fetch(SUBS_URL+(SUBS_URL.includes("?")?"&":"?")+"t="+Date.now());const j=await r.json();return j&&j.ok?j.subs||{}:{}}catch(e){return {}}}

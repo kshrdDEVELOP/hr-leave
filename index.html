@@ -256,7 +256,7 @@ function renderAll(){build();$("#asof").textContent=`· 기준일 ${iso(rows[0]?
   if(tab==="board")renderBoard();else renderInput()}
 
 /* ---- 직원 제출 서버 (Google Apps Script) ---- */
-const SUBS_URL="";   // 배포 후 웹 앱 URL 을 여기에 넣습니다
+const SUBS_URL="https://script.google.com/macros/s/AKfycbz5yE6erafR7US-mCdwBMFBtPR3B6O9iK4_VhJauz4UyEtUl5sTuFMpBEe4itz_YPJNug/exec";   // 배포 후 웹 앱 URL 을 여기에 넣습니다
 async function fetchSubs(){if(!SUBS_URL)return {};
   try{const r=await fetch(SUBS_URL+(SUBS_URL.includes("?")?"&":"?")+"t="+Date.now());const j=await r.json();return j&&j.ok?j.subs||{}:{}}catch(e){return {}}}
 function overlaySubs(T,subs){let n=0;Object.keys(subs||{}).forEach(nm=>{const s=subs[nm],e=T.employees.find(x=>x.name===nm);
