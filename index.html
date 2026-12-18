@@ -129,7 +129,7 @@ details.emp{margin-top:12px;font-size:13px;color:var(--mut)}details.emp summary{
   <div class="brand">휴가·대휴 관리 대시보드<small id="asof"></small></div>
   <div class="tabs"><button data-t="board" class="on">대시보드</button><button data-t="input">직원별 입력/수정</button></div>
   <div class="sp"></div>
-  <button class="ib p" id="imp">📥 직원 응답 가져오기</button><button class="ib" id="formlink">📤 입력 링크 복사</button><button class="ib" id="xl">엑셀</button><button class="ib" id="rf">새로고침</button><button class="ib" id="out">잠금</button>
+  <button class="ib p" id="imp">📥 직원 응답 가져오기</button><button class="ib" id="formlink">📤 입력 링크 복사</button><button class="ib" id="vp">👥 직원용 비밀번호</button><button class="ib" id="xl">엑셀</button><button class="ib" id="rf">새로고침</button><button class="ib" id="out">잠금</button>
  </div>
  <main><section id="board"></section><section id="input" hidden></section></main>
 </div>
@@ -198,10 +198,25 @@ $("#save").onclick=async()=>{
     const body={message:"휴가 데이터 업데이트",content:btoa(JSON.stringify(enc)),branch:BRANCH};if(sha)body.sha=sha;
     const r=await fetch(API,{method:"PUT",headers:{...h,"Content-Type":"application/json"},body:JSON.stringify(body)});
     if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(r.status+" "+(e.message||""))}
-    sha=(await r.json()).content.sha;snap=JSON.stringify(D);updBar();toast("저장했습니다. (사이트 반영까지 1~2분)");
+    sha=(await r.json()).content.sha;snap=JSON.stringify(D);updBar();
+    let pmsg="";try{const n=await publishTeam(h);pmsg=n?" · 직원용 화면 갱신":""}catch(e){pmsg=" · (직원용 화면 갱신 실패: "+e.message+")"}
+    toast("저장했습니다. (사이트 반영까지 1~2분)"+pmsg,6000);
   }catch(e){toast("저장 실패: "+e.message,6000)}
   finally{b.disabled=false;b.textContent="저장하기"}
 };
+/* 직원 공용 보기(직원용 비밀번호로 암호화) */
+async function publishTeam(h){
+  const vp=D.settings.viewPass;if(!vp)return 0;
+  const pub={settings:{...D.settings,viewPass:undefined},employees:D.employees.map(e=>({id:e.id,name:e.name,title:e.title,group:e.group,hire:e.hire,monthlyAdj:e.monthlyAdj,entries:e.entries||[]}))};
+  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/team.enc.json`;
+  const g=await fetch(`${url}?ref=${BRANCH}&t=${Date.now()}`,{headers:h});
+  const body={message:"직원용 보기 갱신",content:btoa(JSON.stringify(await encrypt(vp,pub))),branch:BRANCH};
+  if(g.ok)body.sha=(await g.json()).sha;
+  const r=await fetch(url,{method:"PUT",headers:{...h,"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);return D.employees.length;
+}
+$("#vp").onclick=()=>{modal(`<h3>👥 직원용 비밀번호</h3><p class="hint" style="line-height:1.7">직원들이 입력 링크의 [전체 현황 보기]에서 모두의 현황을 볼 때 쓰는 비밀번호입니다. 직원들에게 알려주세요. (관리자용 비밀번호와는 별개)</p><label>직원용 비밀번호</label><input id="vpi" value="${esc(D.settings.viewPass||"")}"><div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end"><button class="btn g" onclick="closeModal()">닫기</button><button class="btn" id="vpok">변경</button></div>`);
+  $("#vpok").onclick=()=>{D.settings.viewPass=$("#vpi").value.trim();closeModal();touch();toast("변경했습니다. [저장하기]를 눌러야 직원용 화면에 반영됩니다.",5000)}};
 function tokenModal(){modal(`<h3>🔑 저장 설정 (처음 한 번)</h3><p class="hint" style="line-height:1.7">저장하려면 GitHub 토큰이 필요합니다.<br>GitHub → Settings → Developer settings → Fine-grained tokens에서 <b>${OWNER}/${REPO}</b> 저장소만 선택하고 <b>Contents: Read and write</b> 권한으로 만든 뒤 붙여넣으세요. 이 브라우저에만 저장됩니다.</p>
  <label>토큰</label><input id="tk" type="password" placeholder="github_pat_…"><div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end"><button class="btn g" onclick="closeModal()">취소</button><button class="btn" id="tkok">저장하고 계속</button></div>`);
   $("#tkok").onclick=()=>{const v=$("#tk").value.trim();if(!v)return;localStorage.setItem("gh_token",v);closeModal();$("#save").click()}}
