@@ -3,11 +3,10 @@
  *
  * 배포: 배포 > 새 배포 > 유형 "웹 앱" > 실행 계정 "나" > 액세스 "모든 사용자" > 배포
  *  - 직원 제출:  POST {v:2, name, hire, used, earn, plan}         (누구나)
- *  - 관리자 저장: POST {action:'admin', key, ops:[{put:{직원}}|{del:'id'}]}   (ADMIN_KEY 필요)
+ *  - 관리자 저장: POST {action:'admin', ops:[{put:{직원}}|{del:'id'}]}   (비밀번호 없음)
  *  - 읽기:       GET  → {subs, edits}
  * 저장 위치: 이 스크립트의 "스크립트 속성"
  */
-var ADMIN_KEY = 'CHANGE_ME';   // 배포 시 실제 관리자 비밀번호로 바꿉니다 (저장소에는 올리지 않음)
 var MAX_BYTES = 8800;          // 속성 1건 최대 크기(바이트)
 var MAX_NAME = 30;
 
@@ -59,7 +58,6 @@ function submit_(p, raw) {
 }
 
 function admin_(p) {
-  if (ADMIN_KEY === 'CHANGE_ME' || String(p.key || '') !== ADMIN_KEY) return out_({ ok: false, error: 'auth' });
   if (!Array.isArray(p.ops) || p.ops.length > 100) return out_({ ok: false, error: '형식이 올바르지 않아요.' });
   var props = PropertiesService.getScriptProperties();
   var ts = Date.now(), saved = [];

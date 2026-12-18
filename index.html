@@ -171,16 +171,15 @@ load();
 
 /* ---------- 저장 (토큰이 연결돼 있으면 변경 즉시 자동 저장) ---------- */
 const TK_URL=`https://github.com/settings/personal-access-tokens/new?name=hr-leave&description=${encodeURIComponent("휴가 현황 저장용")}&target_name=${OWNER}&expires_in=365&contents=write`;
-const getKey=()=>{try{return localStorage.getItem("admin_key")||""}catch(e){return ""}};
-const canSave=()=>SUBS_URL?!!getKey():!!getTk();
+const canSave=()=>SUBS_URL?true:!!getTk();
 const getTk=()=>{try{return localStorage.getItem("gh_token")||""}catch(e){return ""}};
-let saving=false,pendingSave=false,saveTimer=null;
+let saving=false,pendingSave=false,saveTimer=null,saveFailed=false;
 function setBar(txt,showBtns){$("#save").textContent=canSave()?"저장하기":"비밀번호 입력";$("#savebar span").textContent=txt;$("#discard").hidden=!showBtns;$("#save").hidden=!showBtns}
 function updBar(){dirty=JSON.stringify(D)!==snap;
   if(!dirty&&!saving){$("#savebar").hidden=true;return}
   $("#savebar").hidden=false;
-  if(saving)setBar("저장 중…",false);
-  else if(!canSave())setBar("변경 내용이 있어요. 관리자 비밀번호를 한 번만 입력하면 이후엔 자동 저장됩니다.",true);
+  if(saving||(canSave()&&!saveFailed))setBar("저장 중…",false);
+  else if(!canSave())setBar("변경 내용이 있어요. 저장 연결이 필요해요.",true);
   else setBar("저장하지 못했어요. 다시 시도해 주세요.",true)}
 function touch(){updBar();if(dirty&&canSave()){clearTimeout(saveTimer);saveTimer=setTimeout(()=>doSave(true),1500)}}
 $("#discard").onclick=()=>{if(confirm("변경한 내용을 모두 되돌릴까요?")){D=JSON.parse(snap);updBar();renderAll()}};
@@ -217,27 +216,21 @@ $("#save").onclick=()=>doSave(false);
 
 /* 서버(Apps Script)에 관리자 수정 저장: 바뀐 직원만 보내고, 응답 즉시 모두에게 반영 */
 async function doSaveServer(auto){
-  const key=getKey();if(!key)return keyModal();
   if(saving){pendingSave=true;return}
-  saving=true;updBar();$("#save").disabled=true;
+  saving=true;saveFailed=false;updBar();$("#save").disabled=true;
   try{
     const base=JSON.parse(snap),bm=new Map(base.employees.map(e=>[e.id,JSON.stringify(e)])),ops=[];
     D.employees.forEach(e=>{if(bm.get(e.id)!==JSON.stringify(e))ops.push({put:e})});
     const cur=new Set(D.employees.map(e=>e.id));base.employees.forEach(e=>{if(!cur.has(e.id))ops.push({del:e.id})});
     if(ops.length){
-      const r=await fetch(SUBS_URL,{method:"POST",body:JSON.stringify({action:"admin",key,ops})});const j=await r.json();
-      if(!j.ok){if(j.error==="auth"){try{localStorage.removeItem("admin_key")}catch(e){}saving=false;updBar();return keyModal("비밀번호가 맞지 않아요. 다시 입력해 주세요.")}throw new Error(j.error||"fail")}
+      const r=await fetch(SUBS_URL,{method:"POST",body:JSON.stringify({action:"admin",ops})});const j=await r.json();
+      if(!j.ok)throw new Error(j.error||"fail");
       ops.forEach(o=>{if(o.put){const e=D.employees.find(x=>x.id===o.put.id);if(e)e.editTs=j.ts}});
       toast("저장했습니다 ✔",2500)}
     snap=JSON.stringify(D);
-  }catch(e){toast("저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",5000)}
+  }catch(e){saveFailed=true;toast("저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",5000)}
   finally{saving=false;$("#save").disabled=false;updBar();if(pendingSave){pendingSave=false;if(dirty)doSaveServer(true)}}
 }
-function keyModal(msg){modal(`<h3>🔑 관리자 비밀번호 (처음 한 번만)</h3>
- ${msg?`<p class="neg" style="margin:0 0 8px">${esc(msg)}</p>`:""}
- <p class="hint" style="line-height:1.7">이 기기에서 수정한 내용을 저장하려면 관리자 비밀번호가 필요해요. 한 번 입력하면 이후엔 <b>바꾸는 즉시 자동 저장</b>되고 모두에게 바로 보입니다.</p>
- <label>관리자 비밀번호</label><input id="ak" type="password" autocomplete="off" placeholder="비밀번호"><div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end"><button class="btn g" onclick="closeModal()">나중에</button><button class="btn" id="akok">저장</button></div>`);
-  $("#akok").onclick=()=>{const v=$("#ak").value.trim();if(!v)return;try{localStorage.setItem("admin_key",v)}catch(e){}closeModal();doSaveServer(true)}}
 function tokenModal(msg){modal(`<h3>🔗 저장 연결 (처음 한 번만)</h3>
  ${msg?`<p class="neg" style="margin:0 0 8px">${esc(msg)}</p>`:""}
  <p class="hint" style="line-height:1.7">이 기기에서 변경 내용을 저장하려면 GitHub 연결이 필요해요. 한 번 연결하면 이후엔 <b>바꾸는 즉시 자동 저장</b>됩니다.</p>
