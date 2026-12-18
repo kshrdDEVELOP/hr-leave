@@ -21,7 +21,7 @@ input,select,textarea{font:inherit;color:inherit}
 .ib{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;color:var(--ink)}
 .ib:hover{background:#f6f8fc}.ib.p{background:var(--ind);color:#fff;border-color:var(--ind);font-weight:700}
 main{padding:18px 24px 80px;max-width:1500px;margin:auto}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .tile h4{margin:0 0 10px;font-size:14px;font-weight:700}
 .tile h4 small{font-weight:400;color:var(--mut);margin-left:6px;font-size:12px}
 .row{display:grid;gap:14px;margin-bottom:14px}
@@ -53,7 +53,10 @@ main{padding:18px 24px 80px;max-width:1500px;margin:auto}
 .hr em{font-style:normal;text-align:right;color:var(--mut)}
 .hr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pb .tr i{background:var(--ind)}
-.tw{overflow:auto;max-height:520px}
+.tw{overflow:auto;max-height:520px;max-width:100%;-webkit-overflow-scrolling:touch}
+html,body{max-width:100%;overflow-x:hidden}
+.r-filter>*,.r-mid>*,.r-bot>*,.inp>*{min-width:0}
+@media(max-width:640px){main{padding:12px 10px 90px}.tile{padding:12px}}
 table{border-collapse:collapse;width:100%}
 th{position:sticky;top:0;background:#f6f8fc;font-size:12px;color:var(--mut);padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
 td{padding:8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
@@ -158,36 +161,67 @@ async function load(){
   catch(e){toast("데이터를 불러오지 못했습니다.")}
 }
 $("#rf").onclick=()=>{if(dirty&&!confirm("저장하지 않은 변경이 사라집니다. 새로고침할까요?"))return;load()};
-$("#formlink").onclick=()=>navigator.clipboard.writeText(FORM_URL).then(()=>toast("직원용 입력 링크를 복사했습니다: "+FORM_URL,5000));
+$("#formlink").onclick=()=>{const ok=()=>toast("직원용 입력 링크를 복사했습니다 ✔",3000),no=()=>modal(`<h3>📤 직원용 입력 링크</h3><p class="hint">아래 주소를 길게 눌러 복사해 직원들에게 보내주세요.</p><input id="fl" value="${FORM_URL}" readonly onfocus="this.select()"><div style="margin-top:14px;text-align:right"><button class="btn" onclick="closeModal()">닫기</button></div>`);
+  try{navigator.clipboard.writeText(FORM_URL).then(ok,no)}catch(e){no()}};
 load();
 
-/* ---------- 저장 ---------- */
-function updBar(){dirty=JSON.stringify(D)!==snap;$("#savebar").hidden=!dirty}
-function touch(){updBar()}
+/* ---------- 저장 (토큰이 연결돼 있으면 변경 즉시 자동 저장) ---------- */
+const TK_URL=`https://github.com/settings/personal-access-tokens/new?name=hr-leave&description=${encodeURIComponent("휴가 현황 저장용")}&target_name=${OWNER}&expires_in=365&contents=write`;
+const getTk=()=>{try{return localStorage.getItem("gh_token")||""}catch(e){return ""}};
+let saving=false,pendingSave=false,saveTimer=null;
+function setBar(txt,showBtns){$("#savebar span").textContent=txt;$("#discard").hidden=!showBtns;$("#save").hidden=!showBtns}
+function updBar(){dirty=JSON.stringify(D)!==snap;
+  if(!dirty&&!saving){$("#savebar").hidden=true;return}
+  $("#savebar").hidden=false;
+  if(saving)setBar("저장 중…",false);
+  else if(!getTk())setBar("변경 내용이 있어요. 한 번만 저장 연결을 하면 이후엔 자동 저장됩니다.",true);
+  else setBar("저장하지 못했어요. 다시 시도해 주세요.",true)}
+function touch(){updBar();if(dirty&&getTk()){clearTimeout(saveTimer);saveTimer=setTimeout(()=>doSave(true),1500)}}
 $("#discard").onclick=()=>{if(confirm("변경한 내용을 모두 되돌릴까요?")){D=JSON.parse(snap);updBar();renderAll()}};
 function modal(html){$("#mp").innerHTML=html;$("#modal").hidden=false}
 function closeModal(){$("#modal").hidden=true}
 $("#modal").onclick=ev=>{if(ev.target.id==="modal")closeModal()};
-$("#save").onclick=async()=>{
-  const tk=localStorage.getItem("gh_token");
-  if(!tk)return tokenModal();
-  const b=$("#save");b.disabled=true;b.textContent="저장 중…";
+/* 내가 안 건드린 직원은 서버의 최신 값을 따르고, 내가 고친 직원만 내 값으로 — 충돌 안내창 없이 합칩니다 */
+function mergeRemote(remote){
+  const base=JSON.parse(snap),bm=new Map(base.employees.map(e=>[e.id,JSON.stringify(e)])),rm=new Map(remote.employees.map(e=>[e.id,e]));
+  const out=[],seen=new Set();
+  D.employees.forEach(e=>{seen.add(e.id);const changed=JSON.stringify(e)!==bm.get(e.id);
+    if(changed||!rm.has(e.id)&&!bm.has(e.id))out.push(e);else if(rm.has(e.id))out.push(rm.get(e.id));});
+  remote.employees.forEach(e=>{if(!seen.has(e.id)&&!bm.has(e.id))out.push(e)});
+  return{...remote,settings:D.settings&&JSON.stringify(D.settings)!==JSON.stringify(base.settings)?D.settings:remote.settings,employees:out}}
+async function doSave(auto){
+  const tk=getTk();if(!tk)return tokenModal();
+  if(saving){pendingSave=true;return}
+  saving=true;updBar();$("#save").disabled=true;
   try{
     const h={Authorization:"Bearer "+tk,Accept:"application/vnd.github+json"};
     const g=await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`,{headers:h});
-    if(g.status===401||g.status===403)throw new Error("토큰 권한을 확인하세요");
-    if(g.ok){const j=await g.json();if(sha&&j.sha!==sha&&!confirm("다른 사람이 먼저 저장한 변경이 있습니다.\n내 내용으로 덮어쓸까요?"))return;sha=j.sha}
+    if(g.status===401||g.status===403||g.status===404){try{localStorage.removeItem("gh_token")}catch(e){}saving=false;updBar();return tokenModal("저장 연결이 만료되었거나 권한이 없어요. 다시 연결해 주세요.")}
+    if(g.ok){const j=await g.json();if(sha!==j.sha){const rem=JSON.parse(u8(j.content));D=mergeRemote(rem);sha=j.sha;snap=JSON.stringify(rem);renderAll()}}
     const body={message:"휴가 데이터 업데이트",content:e8(JSON.stringify(D,null,2)+"\n"),branch:BRANCH};if(sha)body.sha=sha;
     const r=await fetch(API,{method:"PUT",headers:{...h,"Content-Type":"application/json"},body:JSON.stringify(body)});
-    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(r.status+" "+(e.message||""))}
-    sha=(await r.json()).content.sha;snap=JSON.stringify(D);updBar();
-    toast("저장했습니다. (사이트 반영까지 1~2분)",5000);
-  }catch(e){toast("저장 실패: "+e.message,6000)}
-  finally{b.disabled=false;b.textContent="저장하기"}
-};
-function tokenModal(){modal(`<h3>🔑 저장 설정 (처음 한 번)</h3><p class="hint" style="line-height:1.7">저장하려면 GitHub 토큰이 필요합니다.<br>GitHub → Settings → Developer settings → Fine-grained tokens에서 <b>${OWNER}/${REPO}</b> 저장소만 선택하고 <b>Contents: Read and write</b> 권한으로 만든 뒤 붙여넣으세요. 이 브라우저에만 저장됩니다.</p>
- <label>토큰</label><input id="tk" type="password" placeholder="github_pat_…"><div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end"><button class="btn g" onclick="closeModal()">취소</button><button class="btn" id="tkok">저장하고 계속</button></div>`);
-  $("#tkok").onclick=()=>{const v=$("#tk").value.trim();if(!v)return;localStorage.setItem("gh_token",v);closeModal();$("#save").click()}}
+    if(!r.ok){const e=await r.json().catch(()=>({}));if(r.status===409||r.status===422){sha=null;saving=false;$("#save").disabled=false;return doSave(auto)}throw new Error(e.message||r.status)}
+    sha=(await r.json()).content.sha;snap=JSON.stringify(D);
+    toast("저장했습니다 ✔",2500);
+  }catch(e){toast("저장하지 못했어요. 인터넷 연결을 확인하고 [저장하기]를 눌러주세요.",5000)}
+  finally{saving=false;$("#save").disabled=false;updBar();if(pendingSave){pendingSave=false;if(dirty)doSave(true)}}
+}
+$("#save").onclick=()=>doSave(false);
+function tokenModal(msg){modal(`<h3>🔗 저장 연결 (처음 한 번만)</h3>
+ ${msg?`<p class="neg" style="margin:0 0 8px">${esc(msg)}</p>`:""}
+ <p class="hint" style="line-height:1.7">이 기기에서 변경 내용을 저장하려면 GitHub 연결이 필요해요. 한 번 연결하면 이후엔 <b>바꾸는 즉시 자동 저장</b>됩니다.</p>
+ <ol class="hint" style="line-height:1.8;padding-left:18px;margin:6px 0">
+  <li><a href="${TK_URL}" target="_blank" rel="noopener"><b>여기를 눌러 토큰 만들기</b></a> (GitHub 로그인)</li>
+  <li>Repository access → <b>Only select repositories</b> → <b>${REPO}</b> 선택<br>(Contents: Read and write 는 미리 선택돼 있어요)</li>
+  <li>Generate token → 나온 <b>github_pat_…</b> 을 복사해서 아래에 붙여넣기</li></ol>
+ <label>토큰</label><input id="tk" type="password" placeholder="github_pat_…" autocomplete="off"><div id="tke" class="neg" style="margin-top:6px"></div>
+ <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end"><button class="btn g" onclick="closeModal()">나중에</button><button class="btn" id="tkok">연결하고 저장</button></div>`);
+  $("#tkok").onclick=async()=>{const v=$("#tk").value.trim();if(!v)return;const b=$("#tkok");b.disabled=true;b.textContent="확인 중…";
+    try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`,{headers:{Authorization:"Bearer "+v,Accept:"application/vnd.github+json"}});
+      if(!r.ok)throw new Error("토큰이 올바르지 않아요. 다시 확인해 주세요.");
+      const j=await r.json();if(!(j.permissions&&j.permissions.push))throw new Error("이 저장소에 쓰기 권한이 없는 토큰이에요. Contents: Read and write 로 다시 만들어 주세요.");
+      localStorage.setItem("gh_token",v);closeModal();toast("연결됐어요. 이제 자동으로 저장됩니다 ✔");doSave(true)}
+    catch(e){$("#tke").textContent=e.message;b.disabled=false;b.textContent="연결하고 저장"}}}
 window.addEventListener("beforeunload",ev=>{if(dirty){ev.preventDefault();ev.returnValue=""}});
 
 /* ---------- 계산 ---------- */
@@ -271,7 +305,7 @@ $("#imp").onclick=()=>{
       `<p class="hint">※ 직원이 입력한 항목은 기존 값을 <b>덮어씁니다</b>(비워둔 항목은 그대로 유지).</p><div style="display:flex;justify-content:flex-end"><button class="btn" id="pap">선택한 응답 반영</button></div>`;
     $("#pap").onclick=()=>{let n=0;document.querySelectorAll("#pres [data-i]").forEach(c=>{if(!c.checked)return;const {s,e}=items[+c.dataset.i];
       let t=e;if(!t){t={id:"e"+Date.now()+n,name:s.name.trim(),title:"",group:"",hire:"",monthlyAdj:0,memo:"직원 입력으로 추가",entries:[]};D.employees.push(t)}applySub(s,t);n++});
-      closeModal();touch();renderAll();toast(`${n}명 반영했습니다. 아래 [저장하기]를 눌러야 GitHub에 올라갑니다.`,6000)};
+      closeModal();renderAll();touch();toast(getTk()?`${n}명 반영했습니다. 저장 중…`:`${n}명 반영했습니다.`,3000)};
   };
 };
 
