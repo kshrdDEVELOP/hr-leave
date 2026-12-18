@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>휴가·대휴 현황</title>
+<style>
+:root{--navy:#1f3a5f;--bg:#f3f5f9;--line:#e1e6ee;--mut:#6b7686;--red:#c62828;--org:#e65100;--grn:#2e7d32;--blue:#3f72af;--teal:#2a9d8f;--amb:#e9a23b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--bg);color:#1c2430;font-size:15px}
+[hidden]{display:none!important}
+header{background:var(--navy);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}
+header small{opacity:.8}
+button{font:inherit;cursor:pointer}
+.btn{background:#fff;color:var(--navy);border:0;border-radius:8px;padding:8px 14px;font-weight:700}
+main{max-width:1240px;margin:auto;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px #0001}
+.kpi small{color:var(--mut)}.kpi b{display:block;font-size:26px;margin-top:2px;color:var(--navy)}
+.kpi.warn b{color:var(--org)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.bar input,.bar select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.bar input{flex:1;min-width:160px}
+h2.g{font-size:15px;margin:22px 0 10px;color:var(--navy)}
+h2.g span{color:var(--mut);font-weight:400;font-size:12px;margin-left:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px #0001;cursor:pointer;border-top:5px solid var(--blue);transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0002}
+.card.low{border-color:var(--amb)}.card.neg{border-color:var(--red)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.nm{font-size:17px;font-weight:700}.nm small{font-weight:400;color:var(--mut);margin-left:4px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#eef2f7;color:var(--mut);white-space:nowrap}
+.big{margin:12px 0 2px;display:flex;align-items:baseline;gap:6px}
+.big b{font-size:34px;color:var(--navy);line-height:1}.big span{color:var(--mut)}
+.card.neg .big b,.neg{color:var(--red)}
+.fin{font-size:13px;color:var(--mut)}.fin b{color:#1c2430}
+.stack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#eef1f6;margin:12px 0 6px}
+.stack i{display:block}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.leg em{font-style:normal;color:#1c2430;font-weight:700}
+.leg u{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;text-decoration:none}
+.plan{margin-top:10px;font-size:12px;background:#fff7e6;border-radius:8px;padding:6px 10px;color:#8a5a00}
+details.empty{margin-top:26px;background:#fff;border-radius:12px;padding:12px 16px}
+details.empty summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details.empty p{color:var(--mut);margin:8px 0 0;line-height:1.9}
+#lock{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+#lock form{background:#fff;border-radius:16px;padding:28px;width:min(360px,100%);text-align:center}
+#lock h2{margin:0 0 6px;color:var(--navy)}#lock p{color:var(--mut);margin:0 0 16px;font-size:13px}
+#lock input{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;text-align:center}
+#lock button{width:100%;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:11px;font-weight:700}
+#err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+#dlg{position:fixed;inset:0;background:#0007;display:flex;justify-content:flex-end;z-index:5}
+#dlg .p{background:#fff;width:min(520px,100%);height:100%;overflow:auto;padding:22px}
+#dlg h3{margin:0;font-size:20px;color:var(--navy)}
+.x{float:right;border:0;background:#eef1f6;border-radius:8px;padding:6px 12px}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:12px}
+td.k{text-align:left}
+.pl{font-size:11px;background:#fff1d6;color:#8a5a00;border-radius:6px;padding:1px 6px;margin-left:4px}
+.note{font-size:12px;color:var(--mut);line-height:1.7;margin-top:22px}
+.chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#e3f0ff;color:#0b4a8f;white-space:nowrap}
+.chip.low{background:#fff1d6;color:#8a4b00}.chip.neg{background:#fde2e2;color:#9b1c1c}
+.rw{margin-top:11px}.rl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:4px}.rl b{color:#1c2430;font-size:15px}
+.trk{height:10px;border-radius:6px;background:#e9edf3;overflow:hidden;display:flex}
+.trk i{display:block;height:100%}.trk .p{background:repeating-linear-gradient(45deg,#f2b8b0,#f2b8b0 3px,#fff 3px,#fff 6px)}
+.lg{font-size:12px;color:var(--mut);margin-top:12px}.lg s{display:inline-block;width:12px;height:8px;text-decoration:none;vertical-align:middle;margin:0 3px 0 8px;border-radius:2px}
+</style>
+</head>
+<body>
+<div id="lock"><form id="lf"><h2>🔒 휴가·대휴 현황</h2><p>열람 권한이 있는 분만 확인할 수 있습니다.</p>
+<input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password" autofocus>
+<button>열기</button><div id="err"></div></form></div>
+<div id="app" hidden>
+<header><h1>🗓 휴가·대휴 현황 <small id="asof"></small></h1><button class="btn" id="xl">엑셀 다운로드</button><button class="btn" id="out">잠금</button></header>
+<main>
+ <div class="kpis" id="kpis"></div>
+ <div class="bar"><input id="q" placeholder="이름 검색"><select id="gs"></select><select id="ss"><option value="fin">정렬: 최종 잔여 적은 순</option><option value="now">정렬: 현재 잔여 적은 순</option><option value="def">정렬: 명단 순서</option></select></div>
+ <div id="list"></div>
+ <div class="note" id="rules"></div>
+</main></div>
+<div id="dlg" hidden><div class="p" id="dp"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const OWNER="kshrdDEVELOP",REPO="hr-leave",BRANCH="main",FILE="data.enc.json";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>(Math.round(n*100)/100).toString();
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const addM=(d,k)=>{const t=new Date(d.getFullYear(),d.getMonth()+k,1);const l=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d.getDate(),l));return t};
+const addD=(d,n)=>{const t=new Date(d);t.setDate(t.getDate()+n);return t};
+const KIND={leave:"연·월차 사용",comp_earn:"대휴 발생",comp_use:"대휴 사용",settle:"수당 정산"};
+let D=null,rows=[];
+
+/* ---- 복호화 ---- */
+const ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function decrypt(pass,e){
+  const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(e.salt),iterations:e.iter,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(e.iv)},k,ub(e.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function fetchEnc(){
+  try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Accept:"application/vnd.github.raw+json"}});
+    if(r.ok)return await r.json()}catch(e){}
+  return (await fetch(`${FILE}?t=${Date.now()}`)).json();
+}
+async function unlock(pass,quiet){
+  try{const enc=await fetchEnc();D=await decrypt(pass,enc);sessionStorage.setItem("pw",pass);
+    $("#lock").hidden=true;$("#app").hidden=false;start()}
+  catch(e){if(!quiet)$("#err").textContent="비밀번호가 맞지 않거나 데이터를 불러오지 못했습니다.";sessionStorage.removeItem("pw")}
+}
+$("#lf").onsubmit=ev=>{ev.preventDefault();$("#err").textContent="확인 중…";unlock($("#pw").value.trim())};
+$("#out").onclick=()=>{sessionStorage.removeItem("pw");location.reload()};
+if(sessionStorage.getItem("pw"))unlock(sessionStorage.getItem("pw"),true);
+
+/* ---- 계산 ---- */
+function calc(e){
+  const S=D.settings,t=new Date(),asOf=S.asOf?pd(S.asOf):new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const ys=new Date(S.year,0,1),ye=new Date(S.year,11,31),off=+S.offset||0,hire=pd(e.hire);
+  let mc=0,ac=0,next=null;
+  if(hire){const incl=addD(addM(hire,12),off)>=ys;
+    for(let k=1;k<=S.monthlyMax;k++){const d=addD(addM(hire,k),off);if(incl&&d<=asOf)mc++;else if(d>asOf&&(!next||d<next))next=d}
+    for(let j=0;j<240;j++){const d=addD(addM(hire,12+j),off);if(d>asOf){if(!next||d<next)next=d;break}if(d<=ye&&d>=ys)ac++}}
+  const adj=+e.monthlyAdj||0;let M=mc*S.monthlyRate+adj,A=ac*S.annualRate;const mTot=M,aTot=A;
+  const sum=(k,pl)=>(e.entries||[]).filter(x=>x.kind===k&&!!x.planned===pl).reduce((s,x)=>s+(+x.days||0),0);
+  const take=n=>{const a=Math.max(0,Math.min(n,M));M-=a;A-=n-a};
+  const L=sum("leave",false),PL=sum("leave",true),ST=sum("settle",false)+sum("settle",true);
+  const earn=sum("comp_earn",false)+sum("comp_earn",true),cu=sum("comp_use",false),pcu=sum("comp_use",true);
+  take(L);const now={m:M,a:A,comp:earn-cu};now.total=now.m+now.a+now.comp;
+  take(PL);const m2=M,a2=A;take(ST);
+  const fin={m:M,a:A,comp:earn-cu-pcu};fin.total=fin.m+fin.a+fin.comp;
+  return{mc,ac,mTot,aTot,adj,earn,cu,L,PL,pcu,ST,now,fin,finNoSettle:m2+a2+fin.comp,next,hire,asOf};
+}
+
+/* ---- 화면 ---- */
+function start(){
+  rows=D.employees.map((e,i)=>({e,c:calc(e),i,has:!!(e.hire||(e.entries||[]).length)}));
+  $("#asof").textContent=`· 기준일 ${iso(rows[0]?.c.asOf||new Date())} · ${D.settings.year}년`;
+  const gs=[...new Set(D.employees.map(e=>e.group).filter(Boolean))];
+  $("#gs").innerHTML=`<option value="">전체 소속</option>`+gs.map(g=>`<option>${esc(g)}</option>`).join("");
+  $("#rules").innerHTML=`· 월차: 입사 다음 달부터 매월 1일(최대 11일). 입사 1주년이 ${D.settings.year}년 이전이면 월차는 소멸로 계산<br>· 연차: 입사 1주년부터 매월 ${D.settings.annualRate}일, ${D.settings.year}년 안에 발생한 분만 계산<br>· 사용은 월차부터 차감 · 최종 잔여 = 현재 잔여 − 예정 사용 − 수당 정산 · 데이터 수정은 담당자에게 요청하세요.`;
+  render();
+}
+function color(v){return v<0?"neg":v<=3?"low":""}
+function row(label,color,T,U,P,note){
+  if(!T&&!U&&!P)return "";const w=v=>Math.min(100,Math.max(0,v)/(T||1)*100);
+  const star=note?` <span title="${esc(note)}" style="cursor:help">*</span>`:"";
+  return `<div class="rw"><div class="rl"><span>${label}${star}</span><span>남음 <b>${fmt(T-U)}</b> / 발생 ${fmt(T)}일</span></div>
+  <div class="trk" title="사용 ${fmt(U)}일 · 예정 ${fmt(P)}일"><i style="width:${w(U)}%;background:${color}"></i><i class="p" style="width:${Math.min(w(P),100-w(U))}%"></i></div></div>`;
+}
+function card({e,c}){
+  const f=c.fin.total,st=f<0?["neg","⚠ 부족"]:f<=3?["low","▲ 주의"]:["","● 여유"];
+  const plan=c.PL+c.pcu+c.ST;
+  return `<div class="card ${color(f)}" data-i="${esc(e.id)}">
+   <div class="top"><div class="nm">${esc(e.name)}<small>${esc(e.title||"")}</small></div><span class="chip ${st[0]}">${st[1]}</span></div>
+   <div class="fin" style="margin-top:2px">${esc(e.group||"")}</div>
+   <div class="big"><b>${fmt(c.now.total)}</b><span>일 남음 (현재)</span></div>
+   <div class="fin">예정 반영 후 <b class="${f<0?"neg":""}">${fmt(f)}일</b></div>
+   ${row("월차","var(--blue)",c.mTot,c.mTot-c.now.m,c.now.m-c.fin.m,c.adj?`보고서 기준 조정 ${c.adj>0?"+":""}${c.adj}일 포함`:"")}
+   ${row("연차","var(--teal)",c.aTot,c.aTot-c.now.a,c.now.a-c.fin.a,"")}
+   ${row("대휴","var(--amb)",c.earn,c.cu,c.pcu,"")}
+   <div class="lg"><s style="background:#8aa0b8"></s>사용<s style="background:repeating-linear-gradient(45deg,#f2b8b0,#f2b8b0 3px,#fff 3px,#fff 6px);border:1px solid #f2b8b0"></s>예정${c.ST?" · 수당 정산 "+fmt(c.ST)+"일 포함(월차)":""}</div>
+   ${plan?`<div class="plan">📅 예정 ${fmt(c.PL+c.pcu)}일${c.ST?` · 수당 정산 ${fmt(c.ST)}일`:""}</div>`:""}</div>`;
+}
+function render(){
+  const q=$("#q").value.trim(),g=$("#gs").value,s=$("#ss").value;
+  let r=rows.filter(x=>(!q||x.e.name.includes(q))&&(!g||x.e.group===g));
+  const act=r.filter(x=>x.has),emp=r.filter(x=>!x.has);
+  if(s==="fin")act.sort((a,b)=>a.c.fin.total-b.c.fin.total);else if(s==="now")act.sort((a,b)=>a.c.now.total-b.c.now.total);
+  const A=rows.filter(x=>x.has),sum=f=>A.reduce((t,x)=>t+f(x.c),0);
+  $("#kpis").innerHTML=`<div class="kpi"><small>집계 인원</small><b>${A.length}명 <span style="font-size:13px;color:var(--mut)">/ 전체 ${rows.length}</span></b></div>
+   <div class="kpi"><small>현재 잔여 합계</small><b>${fmt(sum(c=>c.now.total))}일</b></div>
+   <div class="kpi"><small>예정 사용 합계</small><b>${fmt(sum(c=>c.PL+c.pcu))}일</b></div>
+   <div class="kpi"><small>수당 정산 요청</small><b>${fmt(sum(c=>c.ST))}일</b></div>
+   <div class="kpi ${A.some(x=>x.c.fin.total<=3)?"warn":""}"><small>최종 잔여 3일 이하</small><b>${A.filter(x=>x.c.fin.total<=3).length}명</b></div>`;
+  let html="";
+  if(s==="def"||g||q){const groups=[...new Set(act.map(x=>x.e.group))];
+    html=groups.map(gr=>`<h2 class="g">${esc(gr)}<span>${act.filter(x=>x.e.group===gr).length}명</span></h2><div class="cards">${act.filter(x=>x.e.group===gr).map(card).join("")}</div>`).join("")}
+  else html=`<div class="cards" style="margin-top:6px">${act.map(card).join("")}</div>`;
+  if(!act.length)html=`<p style="color:var(--mut)">표시할 직원이 없습니다.</p>`;
+  if(emp.length)html+=`<details class="empty"><summary>입사일·내역 미입력 ${emp.length}명</summary><p>${emp.map(x=>esc(x.e.name+" "+(x.e.title||""))).join(" · ")}</p></details>`;
+  $("#list").innerHTML=html;
+  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>detail(c.dataset.i));
+}
+["#q","#gs","#ss"].forEach(s=>{$(s).oninput=$(s).onchange=()=>render()});
+function detail(id){
+  const {e,c}=rows.find(x=>x.e.id===id);
+  $("#dp").innerHTML=`<button class="x" id="cx">닫기</button><h3>${esc(e.name)} <small style="font-weight:400;color:var(--mut)">${esc(e.title||"")} · ${esc(e.group||"")}</small></h3>
+  <p style="color:var(--mut);margin:6px 0">입사일 ${esc(e.hire||"미입력")} · 다음 발생 예정 ${c.next?iso(c.next):"-"}</p>
+  <table><tr><th></th><th>월차</th><th>연차</th><th>대휴</th><th>합계</th></tr>
+   <tr><td>발생</td><td>${fmt(c.mTot)}</td><td>${fmt(c.aTot)}</td><td>${fmt(c.earn)}</td><td>${fmt(c.mTot+c.aTot+c.earn)}</td></tr>
+   <tr><td>사용</td><td colspan="2">${fmt(c.L)} (월차부터 차감)</td><td>${fmt(c.cu)}</td><td>${fmt(c.L+c.cu)}</td></tr>
+   <tr><td><b>현재 잔여</b></td><td>${fmt(c.now.m)}</td><td>${fmt(c.now.a)}</td><td>${fmt(c.now.comp)}</td><td><b>${fmt(c.now.total)}</b></td></tr>
+   <tr><td>예정 사용</td><td colspan="2">휴가 ${fmt(c.PL)}${c.ST?` · 정산 ${fmt(c.ST)}`:""}</td><td>${fmt(c.pcu)}</td><td>${fmt(c.PL+c.pcu+c.ST)}</td></tr>
+   <tr><td><b>최종 잔여</b></td><td>${fmt(c.fin.m)}</td><td>${fmt(c.fin.a)}</td><td>${fmt(c.fin.comp)}</td><td><b class="${c.fin.total<0?"neg":""}">${fmt(c.fin.total)}</b></td></tr></table>
+  ${c.ST?`<p style="font-size:12px;color:var(--mut)">※ 수당 정산 미반영 시 최종 잔여 ${fmt(c.finNoSettle)}일</p>`:""}
+  ${e.memo?`<p style="font-size:13px">📝 ${esc(e.memo)}</p>`:""}
+  <h3 style="font-size:15px;margin-top:20px">내역</h3>
+  <table>${(e.entries||[]).map(x=>`<tr><td class="k">${KIND[x.kind]}${x.planned?'<span class="pl">예정</span>':""}<br><span style="color:var(--mut);font-size:12px">${esc(x.date)}${x.memo?" · "+esc(x.memo):""}</span></td><td>${fmt(+x.days||0)}일</td></tr>`).join("")||`<tr><td class="k" style="color:var(--mut)">내역 없음</td><td></td></tr>`}</table>`;
+  $("#dlg").hidden=false;$("#cx").onclick=()=>$("#dlg").hidden=true;
+}
+$("#dlg").onclick=ev=>{if(ev.target.id==="dlg")$("#dlg").hidden=true};
+$("#xl").onclick=()=>{
+  if(!window.XLSX)return alert("엑셀 라이브러리를 불러오지 못했습니다.");
+  const sum=[["이름","직책","소속","입사일","월차 발생","연차 발생","연·월차 사용","현재 월차","현재 연차","대휴 발생","대휴 사용","대휴 잔여","현재 잔여","예정(휴가)","예정(대휴)","수당 정산","최종 잔여","다음 발생일"]];
+  const det=[["이름","구분","날짜/기간","일수","예정","메모"]];
+  rows.forEach(({e,c})=>{sum.push([e.name,e.title,e.group,e.hire,c.mTot,c.aTot,c.L,c.now.m,c.now.a,c.earn,c.cu,c.now.comp,c.now.total,c.PL,c.pcu,c.ST,c.fin.total,c.next?iso(c.next):""]);
+    (e.entries||[]).forEach(x=>det.push([e.name,KIND[x.kind],x.date,+x.days||0,x.planned?"예정":"",x.memo||""]))});
+  const wb=XLSX.utils.book_new(),a=XLSX.utils.aoa_to_sheet(sum),b=XLSX.utils.aoa_to_sheet(det);
+  a["!cols"]=sum[0].map((_,i)=>({wch:i<3?14:11}));b["!cols"]=[{wch:10},{wch:14},{wch:22},{wch:8},{wch:8},{wch:36}];
+  XLSX.utils.book_append_sheet(wb,a,"현황");XLSX.utils.book_append_sheet(wb,b,"상세내역");XLSX.writeFile(wb,`휴가현황_${iso(new Date())}.xlsx`);
+};
+</script>
+</body>
+</html>
