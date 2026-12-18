@@ -253,7 +253,12 @@ function applySub(s,e){
   if(s.leaveUsed!=null){del("leave",false);if(s.leaveUsed>0)add("leave",{date:`누적 (${s.asOf||""} 기준)`,days:s.leaveUsed},false)}
   if(s.earn){del("comp_earn",false);s.earn.forEach(r=>add("comp_earn",r,false))}
   if(s.use){del("comp_use",false);s.use.forEach(r=>add("comp_use",r,false))}}
-  if(s.plan&&s.plan.length){del("leave",true);del("comp_use",true);s.plan.forEach(r=>add(r.kind==="comp_use"?"comp_use":"leave",r,true))}
+  if(s.plan&&s.plan.length){del("leave",true);del("comp_use",true);
+    if(s.plan.every(r=>r.kind)){s.plan.forEach(r=>add(r.kind==="comp_use"?"comp_use":"leave",r,true))}
+    else{ // v2: 대휴 남은 분 먼저, 나머지는 월차·연차
+      const ent=e.entries.filter(x=>!x.planned),earnT=ent.filter(x=>x.kind==="comp_earn").reduce((t,x)=>t+(+x.days||0),0),usedC=ent.filter(x=>x.kind==="comp_use").reduce((t,x)=>t+(+x.days||0),0);
+      let pool=Math.max(0,earnT-usedC);s.plan.filter(r=>r.k==="c").forEach(r=>{pool-=+r.days||0;add("comp_use",r,true)});pool=Math.max(0,pool);
+      s.plan.filter(r=>r.k!=="c").sort((a,b)=>String(a.date)<String(b.date)?-1:1).forEach(r=>{const d=+r.days||0,c=Math.min(pool,d);pool-=c;if(c>0)add("comp_use",{date:r.date,days:c},true);if(d-c>0)add("leave",{date:r.date,days:d-c},true)})}}
 }
 $("#imp").onclick=()=>{
   modal(`<h3>📥 직원 응답 가져오기</h3><p class="hint" style="line-height:1.7">직원들이 보낸 메시지(카톡·메일 등)를 <b>통째로 붙여넣으세요.</b> 메시지 안의 <code>#HR1:…</code> 코드를 자동으로 찾아 읽습니다. 여러 명을 한꺼번에 붙여넣어도 됩니다.</p>

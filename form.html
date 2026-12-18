@@ -85,9 +85,10 @@ pre{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:1
    <div id="earnL"></div><button type="button" class="add" id="addE">+ 날짜 추가</button>
    <div style="margin-top:10px"><label class="f">날짜는 모르고 일수만 알아요 (선택)</label><div class="step"><button type="button" data-t="extra" data-d="-0.5">−</button><input id="extra" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><span>일</span><button type="button" data-t="extra" data-d="0.5">+</button></div></div></div>
 
-  <div class="card"><h2><span class="n">4</span>앞으로 쓸 계획 <span style="font-size:12px;color:var(--mut);font-weight:400">(선택)</span></h2>
-   <div class="plan"><b>🏖 휴가</b><input id="pld" type="number" inputmode="decimal" step="0.5" min="0" placeholder="일수"><input id="pldt" placeholder="날짜 예: 12/21-24, 12/28"></div>
-   <div class="plan"><b>➖ 대휴</b><input id="pcd" type="number" inputmode="decimal" step="0.5" min="0" placeholder="일수"><input id="pcdt" placeholder="날짜 예: 12/30-31"></div></div>
+  <div class="card"><h2><span class="n">4</span>앞으로 쓸 계획 <span style="font-size:12px;color:var(--mut);font-weight:400">(선택 · 여러 날 추가 가능)</span></h2>
+   <p class="sub">쓸 예정인 휴가·대휴 날짜를 추가하세요.</p>
+   <div id="planL"></div><button type="button" class="add" id="addP">+ 날짜 추가</button>
+   <div style="margin-top:10px"><label class="f">날짜는 아직 안 정했어요 (일수만)</label><div class="step"><button type="button" data-t="pextra" data-d="-0.5">−</button><input id="pextra" type="number" inputmode="decimal" step="0.5" min="0" placeholder="0"><span>일</span><button type="button" data-t="pextra" data-d="0.5">+</button></div></div></div>
 
   <button class="go" id="go">입력 완료 → 보낼 메시지 만들기</button>
  </div>
@@ -112,7 +113,11 @@ NAMES.forEach(n=>{const o=document.createElement("option");o.textContent=n;o.val
 const HALF=`<select class="dy"><option value="1">1일</option><option value="0.5">반일</option></select>`;
 function addRow(date,days,list,kind){const d=document.createElement("div");d.className="item";d.innerHTML=`<input type="date" class="dt">${HALF}<button type="button" class="x">✕</button>`;
   if(kind)d.dataset.k=kind;if(date)d.querySelector(".dt").value=date;if(days===0.5)d.querySelector(".dy").value="0.5";d.querySelector(".x").onclick=()=>d.remove();$(list||"#earnL").appendChild(d)}
-$("#addE").onclick=()=>addRow();$("#addU").onclick=()=>addRow(null,1,"#useL");
+$("#addE").onclick=()=>addRow();$("#addU").onclick=()=>addRow(null,1,"#useL");$("#addP").onclick=()=>addRow(null,1,"#planL");
+/* "12/28, 12/29-31, 2026-12-21~24" 같은 글을 날짜 목록으로 (범위는 평일만) */
+function planDates(str){const out=[];String(str||"").replace(/(?:(\d{4})-)?(\d{1,2})[-\/.](\d{1,2})(?:\s*[~\-]\s*(?:(\d{1,2})[-\/.])?(\d{1,2}))?/g,(_,y,m,d,m2,d2)=>{
+  y=+y||YEAR;m=+m;d=+d;if(m<1||m>12||d<1||d>31)return "";const e=d2?+d2:d;
+  for(let x=d;x<=e&&x-d<31;x++){const dt=new Date(y,m-1,x);if(d2&&[0,6].includes(dt.getDay()))continue;out.push(iso(dt))}return ""});return out}
 document.querySelectorAll(".step button").forEach(b=>b.onclick=()=>{const i=$("#"+b.dataset.t);i.value=Math.max(0,(+i.value||0)+ +b.dataset.d)});
 try{$("#name").value=localStorage.getItem("hr_name")||"";$("#hire").value=localStorage.getItem("hr_hire")||""}catch(e){}
 
@@ -176,8 +181,11 @@ function applyParsed(r){
   $("#earnL").innerHTML="";r.earn.forEach(d=>addRow(d.date,d.days));
   if(r.earn.length)L.push(`대휴 발생 날짜 ${r.earn.length}건`);
   if(r.extra){$("#extra").value=r.extra;L.push(`대휴 발생(날짜 미상) ${fmt(r.extra)}일`)}
-  if(r.pl.days||r.pl.date.length){$("#pld").value=r.pl.days||"";$("#pldt").value=r.pl.date.join(", ");L.push(`예정 휴가 ${fmt(r.pl.days)}일`)}
-  if(r.pc.days||r.pc.date.length){$("#pcd").value=r.pc.days||"";$("#pcdt").value=r.pc.date.join(", ");L.push(`예정 대휴 ${fmt(r.pc.days)}일`)}
+  $("#planL").innerHTML="";let pe=0;
+  [[r.pl,""],[r.pc,"c"]].forEach(([p,k])=>{if(!(p.days||p.date.length))return;const ds=planDates(p.date.join(", "));
+    if(ds.length&&(!p.days||Math.abs(ds.length-p.days)<0.01)){ds.forEach(d=>addRow(d,1,"#planL",k))}else pe+=p.days||0;
+    L.push(`예정 ${k?"대휴":"휴가"} ${fmt(p.days||ds.length)}일`)});
+  $("#pextra").value=pe||"";
   return {l:L,w:W};
 }
 $("#tap").onclick=()=>{
@@ -201,16 +209,14 @@ $("#go").onclick=async()=>{
   const ex=+$("#extra").value||0;if(ex>0)earnRows.push({date:"날짜 미기입",days:ex});
   const ux=+$("#uextra").value||0,uc=+$("#uextra").dataset.c||0;
   if(ux>0){if(uc>0&&ux===+$("#uextra").dataset.o){useRows.push({date:"날짜 미기입",days:ux-uc});useRows.push({date:"날짜 미기입",days:uc,k:"c"})}else useRows.push({date:"날짜 미기입",days:ux})}
-  const plan=[];const pld=+$("#pld").value||0,pldt=$("#pldt").value.trim(),pcd=+$("#pcd").value||0,pcdt=$("#pcdt").value.trim();
-  if(pld||pldt)plan.push({kind:"leave",date:pldt||"날짜 미정",days:pld||1});
-  if(pcd||pcdt)plan.push({kind:"comp_use",date:pcdt||"날짜 미정",days:pcd||1});
+  const plan=rowsOf("#planL");const px=+$("#pextra").value||0;if(px>0)plan.push({date:"날짜 미정",days:px});
   const payload={v:2,ts:Date.now(),name,hire,asOf,used:useRows,earn:earnRows,plan};
   const bytes=new TextEncoder().encode(JSON.stringify(payload));let bin="";bytes.forEach(c=>bin+=String.fromCharCode(c));
   const code=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   const L=a=>a.map(x=>`${x.date}${x.days===0.5?"(반일)":""}${x.date==="날짜 미기입"?` ${fmt(x.days)}일`:""}`).join(", ");
   const tot=a=>a.reduce((t,x)=>t+x.days,0);
   last=`[휴가 현황] ${name}\n입사일 ${hire}\n쓴 휴가 ${fmt(tot(useRows))}일${useRows.length?` : ${L(useRows)}`:""}\n대휴 발생 ${fmt(tot(earnRows))}일${earnRows.length?` : ${L(earnRows)}`:""}\n`+
-    (plan.length?`예정 ${plan.map(p=>`${p.kind==="comp_use"?"대휴":"휴가"} ${fmt(p.days)}일(${p.date})`).join(", ")}\n`:"")+`#HR1:${code}`;
+    (plan.length?`쓸 계획 ${fmt(tot(plan))}일 : ${L(plan)}\n`:"")+`#HR1:${code}`;
   try{localStorage.setItem("hr_name",name);localStorage.setItem("hr_hire",hire);localStorage.setItem("hr_last",JSON.stringify({name,at:asOf,msg:last.replace(/\n?#HR1:.*$/,"")}))}catch(e){}
   $("#msg").textContent=last;$("#formv").hidden=true;$("#done").hidden=false;window.scrollTo(0,0);
 };
@@ -292,8 +298,12 @@ async function fillMine(){
   earn.forEach(x=>{if(validDate(x))addRow(x.date,+x.days);else extra+=+x.days||0});
   $("#extra").value=extra?Math.round(extra*100)/100:"";
   const pl=S("leave",true),pc=S("comp_use",true);
-  $("#pld").value=sum(pl)||"";$("#pldt").value=pl.map(x=>md(x.date)).join(", ");
-  $("#pcd").value=sum(pc)||"";$("#pcdt").value=pc.map(x=>md(x.date)).join(", ");
+  $("#planL").innerHTML="";let pe=0;
+  [...pl.map(x=>({...x,k:""})),...pc.map(x=>({...x,k:"c"}))].forEach(x=>{const ds=planDates(x.date),n=+x.days||0;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&(n===1||n===0.5))addRow(x.date,n,"#planL",x.k);
+    else if(ds.length&&Math.abs(ds.length-n)<0.01)ds.forEach(d=>addRow(d,1,"#planL",x.k));
+    else pe+=n});
+  $("#pextra").value=pe?Math.round(pe*100)/100:"";
   const c=calcT(T.settings,e);
   box.innerHTML=`<div class="okb" style="margin-top:12px">✅ <b>${esc(nm)}</b>님의 현재 기록을 아래에 채워뒀어요. 빠지거나 틀린 게 있으면 고쳐서 보내주세요.<br>
    <span style="color:#444">현재 잔여 <b>${fxx(c.now.total)}일</b> (월차 ${fxx(c.now.m)} · 연차 ${fxx(c.now.a)} · 대휴 ${fxx(c.now.comp)})</span></div>`;
