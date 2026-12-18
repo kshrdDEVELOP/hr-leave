@@ -1613,28 +1613,77 @@
       "name": "이혜원",
       "hire": "2026-03-03",
       "monthlyAdj": 0,
-      "memo": "설문(8/24~28 응답) 기준. ",
+      "memo": "",
       "entries": [
-        {
-          "kind": "leave",
-          "date": "2026-08-25",
-          "days": 1.0,
-          "planned": false,
-          "memo": ""
-        },
-        {
-          "kind": "leave",
-          "date": "2026-08-26",
-          "days": 1.0,
-          "planned": false,
-          "memo": ""
-        },
         {
           "kind": "comp_earn",
           "date": "2026-07-06",
           "days": 0.5,
           "planned": false,
-          "memo": "해양환경공단 국민소통 참여단 발대식 답사"
+          "memo": "직원 입력"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-07-13",
+          "days": 1,
+          "planned": false,
+          "memo": "직원 입력"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-12-02",
+          "days": 0.5,
+          "planned": false,
+          "memo": "직원 입력"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026-12-07",
+          "days": 1,
+          "planned": false,
+          "memo": "직원 입력"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-25",
+          "days": 1,
+          "planned": false,
+          "memo": "직원 입력(자동 배분: 대휴)"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-08-26",
+          "days": 1,
+          "planned": false,
+          "memo": "직원 입력(자동 배분: 대휴)"
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-10-31",
+          "days": 1.0,
+          "planned": false,
+          "memo": "직원 입력(자동 배분: 대휴)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-22",
+          "days": 1.0,
+          "planned": true,
+          "memo": "직원 입력"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-23",
+          "days": 1.0,
+          "planned": true,
+          "memo": "직원 입력"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-24",
+          "days": 1.0,
+          "planned": true,
+          "memo": "직원 입력"
         }
       ],
       "group": "경기도교육청미디어교육센터",
