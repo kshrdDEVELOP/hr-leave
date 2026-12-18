@@ -1,0 +1,512 @@
+{
+  "settings": {
+    "year": 2026,
+    "asOf": "",
+    "offset": 0,
+    "monthlyRate": 1,
+    "monthlyMax": 11,
+    "annualRate": 1.25
+  },
+  "employees": [
+    {
+      "id": "e101",
+      "name": "김두환",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "대표"
+    },
+    {
+      "id": "e102",
+      "name": "이승일",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "실장"
+    },
+    {
+      "id": "e103",
+      "name": "이승민",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "부장"
+    },
+    {
+      "id": "e1",
+      "name": "계지형",
+      "hire": "2024-01-01",
+      "monthlyAdj": 0,
+      "memo": "입사일 미확인(임의값) - 정기휴무 15일(2026년 전체) 기준. 실제 입사일로 수정 필요",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026-02-19~20",
+          "days": 2,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026 누적",
+          "days": 30,
+          "planned": false,
+          "memo": "대체휴무 발생 합계"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-21~24, 12-28",
+          "days": 5,
+          "planned": true,
+          "memo": "연말 사용 계획"
+        }
+      ],
+      "group": "한에원 401호",
+      "title": "팀장"
+    },
+    {
+      "id": "e104",
+      "name": "임하은",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "파트장"
+    },
+    {
+      "id": "e2",
+      "name": "이승재",
+      "hire": "2025-09-01",
+      "monthlyAdj": 0,
+      "memo": "연차 발생일 2026-09-01",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026 누적",
+          "days": 6,
+          "planned": false,
+          "memo": "연·월차 기사용"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026 누적",
+          "days": 14.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026 누적",
+          "days": 9.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-11-30, 12-07~10",
+          "days": 5,
+          "planned": true,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-11, 12-21~24",
+          "days": 5,
+          "planned": true,
+          "memo": "연말 계획(연차)"
+        }
+      ],
+      "group": "한에원 401호",
+      "title": "매니저"
+    },
+    {
+      "id": "e4",
+      "name": "곽수빈",
+      "hire": "2025-12-01",
+      "monthlyAdj": 4,
+      "memo": "연차 발생일 2026-12-01. 보고서상 월차 15일(자동 계산 11일 + 조정 4일)",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026 누적",
+          "days": 7,
+          "planned": false,
+          "memo": "월차 기사용"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026 누적",
+          "days": 11,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026 누적",
+          "days": 10,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-12-28",
+          "days": 1,
+          "planned": true,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "leave",
+          "date": "2026-12-29~31",
+          "days": 3,
+          "planned": true,
+          "memo": "연말 계획(월차)"
+        }
+      ],
+      "group": "한에원 401호",
+      "title": "매니저"
+    },
+    {
+      "id": "e105",
+      "name": "장은영",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "매니저"
+    },
+    {
+      "id": "e3",
+      "name": "김승범",
+      "hire": "2025-11-17",
+      "monthlyAdj": 0,
+      "memo": "연차 발생일 2026-11-17",
+      "entries": [
+        {
+          "kind": "leave",
+          "date": "2026 누적",
+          "days": 4,
+          "planned": false,
+          "memo": "월차 기사용"
+        },
+        {
+          "kind": "comp_earn",
+          "date": "2026 누적",
+          "days": 11.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026 누적",
+          "days": 8.5,
+          "planned": false,
+          "memo": ""
+        },
+        {
+          "kind": "comp_use",
+          "date": "2026-11-16, 12-30~31",
+          "days": 3,
+          "planned": true,
+          "memo": "연말 계획(대체)"
+        },
+        {
+          "kind": "settle",
+          "date": "2026-04~10분",
+          "days": 7,
+          "planned": true,
+          "memo": "미사용 월차 수당 정산 희망"
+        }
+      ],
+      "group": "한에원 401호",
+      "title": "매니저"
+    },
+    {
+      "id": "e106",
+      "name": "이승윤",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "매니저"
+    },
+    {
+      "id": "e107",
+      "name": "백정서",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "매니저"
+    },
+    {
+      "id": "e108",
+      "name": "김민서",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "매니저"
+    },
+    {
+      "id": "e109",
+      "name": "김지연",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "한에원 401호",
+      "title": "매니저"
+    },
+    {
+      "id": "e110",
+      "name": "김태성",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "목동 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e111",
+      "name": "서인하",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "목동 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e112",
+      "name": "백우진",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "목동 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e113",
+      "name": "진신우",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "목동 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e114",
+      "name": "한현솔",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "목동 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e115",
+      "name": "이은현",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "종로 사무실",
+      "title": "매니저"
+    },
+    {
+      "id": "e116",
+      "name": "허유진",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "종로 사무실",
+      "title": "매니저"
+    },
+    {
+      "id": "e117",
+      "name": "임소미",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "종로 사무실",
+      "title": "매니저"
+    },
+    {
+      "id": "e118",
+      "name": "조해미",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "종로 사무실",
+      "title": "매니저"
+    },
+    {
+      "id": "e119",
+      "name": "윤여훈",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "서울도시제조허브 성수 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e120",
+      "name": "안지성",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "서울도시제조허브 성수 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e121",
+      "name": "김재곤",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도교육청미디어교육센터",
+      "title": "팀장"
+    },
+    {
+      "id": "e122",
+      "name": "이용주",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도교육청미디어교육센터",
+      "title": "PD"
+    },
+    {
+      "id": "e123",
+      "name": "이혜원",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도교육청미디어교육센터",
+      "title": "PD"
+    },
+    {
+      "id": "e124",
+      "name": "김현배",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도교육청미디어교육센터",
+      "title": "PD"
+    },
+    {
+      "id": "e125",
+      "name": "유태종",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도교육청미디어교육센터",
+      "title": "PD"
+    },
+    {
+      "id": "e126",
+      "name": "박제상",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도교육청미디어교육센터",
+      "title": "PD"
+    },
+    {
+      "id": "e127",
+      "name": "이주원",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도교육청미디어교육센터",
+      "title": "사원"
+    },
+    {
+      "id": "e128",
+      "name": "이진혁",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기 청온 남부 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e129",
+      "name": "박태진",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도서관 스튜디오",
+      "title": "주임"
+    },
+    {
+      "id": "e130",
+      "name": "김지우",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "경기도서관 스튜디오",
+      "title": "PD"
+    },
+    {
+      "id": "e131",
+      "name": "고혜지",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "국립현대미술관 어린이미술관",
+      "title": "매니저"
+    },
+    {
+      "id": "e132",
+      "name": "김민영",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "국립현대미술관 어린이미술관",
+      "title": "선생님"
+    },
+    {
+      "id": "e133",
+      "name": "박지원",
+      "hire": "",
+      "monthlyAdj": 0,
+      "memo": "입사일 입력 필요",
+      "entries": [],
+      "group": "국립현대미술관 어린이미술관",
+      "title": "선생님"
+    }
+  ]
+}

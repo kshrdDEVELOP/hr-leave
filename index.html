@@ -62,12 +62,6 @@ td.l{text-align:left}tbody tr{cursor:pointer}tbody tr:hover{background:#f6f8fc}
 .cell.ok{background:var(--ok);color:var(--okt)}.cell.low{background:var(--lowb);color:var(--lowt)}.cell.neg{background:var(--negb);color:var(--negt)}
 .mut{color:var(--mut)}.neg{color:var(--red)}
 details.emp{margin-top:12px;font-size:13px;color:var(--mut)}details.emp summary{cursor:pointer;font-weight:700;color:var(--ink)}
-#lock{position:fixed;inset:0;background:linear-gradient(160deg,#141a3a,#2b2f7a);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
-#lock form{background:#fff;border-radius:16px;padding:28px;width:min(360px,100%);text-align:center}
-#lock h2{margin:0 0 6px}#lock p{color:var(--mut);margin:0 0 16px;font-size:13px}
-#lock input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;text-align:center}
-#lock button{width:100%;background:var(--ind);color:#fff;border:0;border-radius:8px;padding:11px;font-weight:700}
-#err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
 .ov{position:fixed;inset:0;background:#0007;z-index:10;display:flex;justify-content:flex-end}
 .ov.c{justify-content:center;align-items:center}
 .pn{background:#fff;width:min(520px,100%);height:100%;overflow:auto;padding:22px}
@@ -120,16 +114,13 @@ details.emp{margin-top:12px;font-size:13px;color:var(--mut)}details.emp summary{
 </style>
 </head>
 <body>
-<div id="lock"><form id="lf"><h2>🔒 휴가·대휴 관리</h2><p>열람 권한이 있는 분만 확인할 수 있습니다.</p>
-<input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password" autofocus>
-<button>열기</button><div id="err"></div></form></div>
 
-<div id="app" hidden>
+<div id="app">
  <div class="top">
   <div class="brand">휴가·대휴 관리 대시보드<small id="asof"></small></div>
   <div class="tabs"><button data-t="board" class="on">대시보드</button><button data-t="input">직원별 입력/수정</button></div>
   <div class="sp"></div>
-  <button class="ib p" id="imp">📥 직원 응답 가져오기</button><button class="ib" id="formlink">📤 입력 링크 복사</button><button class="ib" id="vp">👥 직원용 비밀번호</button><button class="ib" id="xl">엑셀</button><button class="ib" id="rf">새로고침</button><button class="ib" id="out">잠금</button>
+  <button class="ib p" id="imp">📥 직원 응답 가져오기</button><button class="ib" id="formlink">📤 입력 링크 복사</button><button class="ib" id="xl">엑셀</button><button class="ib" id="rf">새로고침</button>
  </div>
  <main><section id="board"></section><section id="input" hidden></section></main>
 </div>
@@ -139,7 +130,7 @@ details.emp{margin-top:12px;font-size:13px;color:var(--mut)}details.emp summary{
 <div id="toast"></div>
 
 <script>
-const OWNER="kshrdDEVELOP",REPO="hr-leave",BRANCH="main",FILE="data.enc.json";
+const OWNER="kshrdDEVELOP",REPO="hr-leave",BRANCH="main",FILE="data.json";
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
 const FORM_URL=`https://${OWNER.toLowerCase()}.github.io/${REPO}/form.html`;
 const $=s=>document.querySelector(s);
@@ -153,30 +144,22 @@ const KIND={leave:"🏖 휴가 사용",comp_earn:"➕ 대휴 발생",comp_use:"�
 let D=null,sha=null,dirty=false,snap="",tab="board",cur=null,rows=[],F={g:"",q:""},sortK="fin",sortAsc=true,pass="";
 function toast(m,ms=3500){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",ms)}
 
-/* ---------- 암호화 ---------- */
+/* ---------- 불러오기 ---------- */
 const ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-const bb=u=>{let s="";u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
-async function keyOf(p,salt,iter){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);
-  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
-async function decrypt(p,e){const k=await keyOf(p,ub(e.salt),e.iter);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(e.iv)},k,ub(e.ct))))}
-async function encrypt(p,obj){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=600000;
-  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await keyOf(p,salt,iter),new TextEncoder().encode(JSON.stringify(obj,null,2)));
-  return {v:1,iter,salt:bb(salt),iv:bb(iv),ct:bb(new Uint8Array(ct))}}
-async function fetchEnc(){
+const u8=t=>new TextDecoder().decode(ub(t.replace(/\n/g,"")));
+const e8=s=>{let b="";new TextEncoder().encode(s).forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
+async function fetchData(){
   try{const r=await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Accept:"application/vnd.github+json"}});
-    if(r.ok){const j=await r.json();sha=j.sha;return JSON.parse(atob(j.content.replace(/\n/g,"")))}}catch(e){}
+    if(r.ok){const j=await r.json();sha=j.sha;return JSON.parse(u8(j.content))}}catch(e){}
   sha=null;return (await fetch(`${FILE}?t=${Date.now()}`)).json();
 }
-async function load(p,quiet){
-  try{const enc=await fetchEnc();D=await decrypt(p,enc);pass=p;sessionStorage.setItem("pw",p);snap=JSON.stringify(D);dirty=false;
-    $("#lock").hidden=true;$("#app").hidden=false;if(!cur)cur=D.employees[0]?.id;renderAll();updBar()}
-  catch(e){if(!quiet)$("#err").textContent="비밀번호가 맞지 않거나 데이터를 불러오지 못했습니다.";sessionStorage.removeItem("pw")}
+async function load(){
+  try{D=await fetchData();snap=JSON.stringify(D);dirty=false;if(!cur)cur=D.employees[0]?.id;renderAll();updBar()}
+  catch(e){toast("데이터를 불러오지 못했습니다.")}
 }
-$("#lf").onsubmit=ev=>{ev.preventDefault();$("#err").textContent="확인 중…";load($("#pw").value.trim())};
-$("#out").onclick=()=>{sessionStorage.removeItem("pw");location.reload()};
-$("#rf").onclick=()=>{if(dirty&&!confirm("저장하지 않은 변경이 사라집니다. 새로고침할까요?"))return;load(pass)};
+$("#rf").onclick=()=>{if(dirty&&!confirm("저장하지 않은 변경이 사라집니다. 새로고침할까요?"))return;load()};
 $("#formlink").onclick=()=>navigator.clipboard.writeText(FORM_URL).then(()=>toast("직원용 입력 링크를 복사했습니다: "+FORM_URL,5000));
-if(sessionStorage.getItem("pw"))load(sessionStorage.getItem("pw"),true);
+load();
 
 /* ---------- 저장 ---------- */
 function updBar(){dirty=JSON.stringify(D)!==snap;$("#savebar").hidden=!dirty}
@@ -194,29 +177,14 @@ $("#save").onclick=async()=>{
     const g=await fetch(`${API}?ref=${BRANCH}&t=${Date.now()}`,{headers:h});
     if(g.status===401||g.status===403)throw new Error("토큰 권한을 확인하세요");
     if(g.ok){const j=await g.json();if(sha&&j.sha!==sha&&!confirm("다른 사람이 먼저 저장한 변경이 있습니다.\n내 내용으로 덮어쓸까요?"))return;sha=j.sha}
-    const enc=await encrypt(pass,D);
-    const body={message:"휴가 데이터 업데이트",content:btoa(JSON.stringify(enc)),branch:BRANCH};if(sha)body.sha=sha;
+    const body={message:"휴가 데이터 업데이트",content:e8(JSON.stringify(D,null,2)+"\n"),branch:BRANCH};if(sha)body.sha=sha;
     const r=await fetch(API,{method:"PUT",headers:{...h,"Content-Type":"application/json"},body:JSON.stringify(body)});
     if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(r.status+" "+(e.message||""))}
     sha=(await r.json()).content.sha;snap=JSON.stringify(D);updBar();
-    let pmsg="";try{const n=await publishTeam(h);pmsg=n?" · 직원용 화면 갱신":""}catch(e){pmsg=" · (직원용 화면 갱신 실패: "+e.message+")"}
-    toast("저장했습니다. (사이트 반영까지 1~2분)"+pmsg,6000);
+    toast("저장했습니다. (사이트 반영까지 1~2분)",5000);
   }catch(e){toast("저장 실패: "+e.message,6000)}
   finally{b.disabled=false;b.textContent="저장하기"}
 };
-/* 직원 공용 보기(직원용 비밀번호로 암호화) */
-async function publishTeam(h){
-  const vp=D.settings.viewPass;if(!vp)return 0;
-  const pub={settings:{...D.settings,viewPass:undefined},employees:D.employees.map(e=>({id:e.id,name:e.name,title:e.title,group:e.group,hire:e.hire,monthlyAdj:e.monthlyAdj,entries:e.entries||[]}))};
-  const url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/team.enc.json`;
-  const g=await fetch(`${url}?ref=${BRANCH}&t=${Date.now()}`,{headers:h});
-  const body={message:"직원용 보기 갱신",content:btoa(JSON.stringify(await encrypt(vp,pub))),branch:BRANCH};
-  if(g.ok)body.sha=(await g.json()).sha;
-  const r=await fetch(url,{method:"PUT",headers:{...h,"Content-Type":"application/json"},body:JSON.stringify(body)});
-  if(!r.ok)throw new Error(r.status);return D.employees.length;
-}
-$("#vp").onclick=()=>{modal(`<h3>👥 직원용 비밀번호</h3><p class="hint" style="line-height:1.7">직원들이 입력 링크의 [전체 현황 보기]에서 모두의 현황을 볼 때 쓰는 비밀번호입니다. 직원들에게 알려주세요. (관리자용 비밀번호와는 별개)</p><label>직원용 비밀번호</label><input id="vpi" value="${esc(D.settings.viewPass||"")}"><div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end"><button class="btn g" onclick="closeModal()">닫기</button><button class="btn" id="vpok">변경</button></div>`);
-  $("#vpok").onclick=()=>{D.settings.viewPass=$("#vpi").value.trim();closeModal();touch();toast("변경했습니다. [저장하기]를 눌러야 직원용 화면에 반영됩니다.",5000)}};
 function tokenModal(){modal(`<h3>🔑 저장 설정 (처음 한 번)</h3><p class="hint" style="line-height:1.7">저장하려면 GitHub 토큰이 필요합니다.<br>GitHub → Settings → Developer settings → Fine-grained tokens에서 <b>${OWNER}/${REPO}</b> 저장소만 선택하고 <b>Contents: Read and write</b> 권한으로 만든 뒤 붙여넣으세요. 이 브라우저에만 저장됩니다.</p>
  <label>토큰</label><input id="tk" type="password" placeholder="github_pat_…"><div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end"><button class="btn g" onclick="closeModal()">취소</button><button class="btn" id="tkok">저장하고 계속</button></div>`);
   $("#tkok").onclick=()=>{const v=$("#tk").value.trim();if(!v)return;localStorage.setItem("gh_token",v);closeModal();$("#save").click()}}

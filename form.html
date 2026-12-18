@@ -57,9 +57,7 @@ pre{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:1
 <div class="wrap">
  <div class="tabs"><button id="tIn" class="on">입력하기</button><button id="tMy">전체 현황 보기</button></div>
  <div id="myv" hidden>
-  <div class="card" id="tlock"><h2>👥 전체 현황</h2><p class="sub">직원용 비밀번호를 입력하면 모두의 휴가·대휴 현황을 볼 수 있어요.</p>
-   <input id="tpw" type="password" placeholder="직원용 비밀번호" autocomplete="off"><button class="go" id="tgo" style="margin-top:10px">열기</button><div id="terr"></div></div>
-  <div id="tview" hidden></div>
+  <div id="tview"><div class="card sub">불러오는 중…</div></div>
   <div id="mylast"></div>
  </div>
  <div id="formv">
@@ -219,7 +217,7 @@ $("#back").onclick=()=>{$("#done").hidden=true;$("#formv").hidden=false};
 /* ---- 전체 현황 보기 ---- */
 let doneShown=false;
 function show(my){
-  if(my){doneShown=!$("#done").hidden;$("#myv").hidden=false;$("#formv").hidden=true;$("#done").hidden=true;lastBox()}
+  if(my){doneShown=!$("#done").hidden;$("#myv").hidden=false;$("#formv").hidden=true;$("#done").hidden=true;lastBox();loadTeam()}
   else{$("#myv").hidden=true;$("#done").hidden=!doneShown;$("#formv").hidden=doneShown}
   $("#tIn").classList.toggle("on",!my);$("#tMy").classList.toggle("on",my)}
 $("#tIn").onclick=()=>show(false);$("#tMy").onclick=()=>show(true);
@@ -229,9 +227,6 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const pdt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const addM=(d,k)=>{const t=new Date(d.getFullYear(),d.getMonth()+k,1);const l=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d.getDate(),l));return t};
 const ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-async function decryptTeam(p,e){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);
-  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(e.salt),iterations:e.iter,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"]);
-  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(e.iv)},k,ub(e.ct))))}
 function calcT(S,e){
   const t=new Date(),asOf=S.asOf?pdt(S.asOf):new Date(t.getFullYear(),t.getMonth(),t.getDate());
   const ys=new Date(S.year,0,1),ye=new Date(S.year,11,31),off=+S.offset||0,hire=pdt(e.hire);let mc=0,ac=0,next=null;
@@ -264,14 +259,13 @@ function renderTeam(){
 }
 const addD=(d,n)=>{const t=new Date(d);t.setDate(t.getDate()+n);return t};
 function rw(l,color,T,U,P){const w=v=>Math.min(100,Math.max(0,v)/(T||1)*100);return T||U?`<div class="rw"><div class="rl"><span>${l}</span><span>남음 <b>${fxx(T-U)}</b> / 발생 ${fxx(T)}일</span></div><div class="trk"><i style="width:${w(U)}%;background:${color}"></i><i style="width:${Math.min(w(P),100-w(U))}%;background:repeating-linear-gradient(45deg,#f2b8b0,#f2b8b0 3px,#fff 3px,#fff 6px)"></i></div></div>`:""}
-async function openTeam(pw,quiet){
-  try{const r=await fetch("team.enc.json?t="+Date.now());if(!r.ok)throw 0;TD=await decryptTeam(pw,await r.json());
-    sessionStorage.setItem("tpw",pw);$("#tlock").hidden=true;$("#tview").hidden=false;renderTeam()}
-  catch(e){if(!quiet)$("#terr").innerHTML='<div class="err" style="margin-top:10px">비밀번호가 맞지 않거나 아직 준비되지 않았어요.</div>';sessionStorage.removeItem("tpw")}
+async function loadTeam(){
+  if(TD){renderTeam();return}
+  try{const r=await fetch(`https://api.github.com/repos/kshrdDEVELOP/hr-leave/contents/data.json?ref=main&t=${Date.now()}`,{headers:{Accept:"application/vnd.github.raw+json"}});
+    if(!r.ok)throw 0;TD=await r.json()}
+  catch(e){try{TD=await (await fetch("data.json?t="+Date.now())).json()}catch(e2){$("#tview").innerHTML='<div class="err">현황을 불러오지 못했어요.</div>';return}}
+  renderTeam();
 }
-$("#tgo").onclick=()=>openTeam($("#tpw").value.trim());
-$("#tpw").onkeydown=ev=>{if(ev.key==="Enter")openTeam($("#tpw").value.trim())};
-if(sessionStorage.getItem("tpw"))openTeam(sessionStorage.getItem("tpw"),true);
 </script>
 </body>
 </html>
